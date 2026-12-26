@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": "20261225-190352",
-  "updated_at": "2026-12-25T19:03:52+08:00",
-  "count": 103,
+  "version": "20261226-141155",
+  "updated_at": "2026-12-26T14:11:55+08:00",
+  "count": 105,
   "kb": "kb.json",
   "categories": "kb-categories.json",
   "assets_base": "kb-assets/",
   "files": {
     "kb-categories.json": "730c86e676ecf5e287609b8d8219bfeda51aaeda6de883b08feb3452c1ea8b47",
-    "kb.json": "fe400ddfe1c7b0f0da4d448ac4c1b1d77b4256943ef09e0f840e35a10a55cabb"
+    "kb.json": "f870afdde95bcc8dd268d576098e2256cf5c39da163664003378908db3f4a615"
   }
 }

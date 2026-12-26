@@ -3,7 +3,7 @@
     "id": "09d1eed6bdb3",
     "url": "https://club.fnnas.com/forum.php?mod=viewthread\u0026tid=1715",
     "source_type": "url",
-    "category": "新手入门",
+    "category": "问题处理",
     "title": "飞牛OS安装失败常见原因与排错指南",
     "summary": "本文汇总了飞牛OS（fnOS）安装过程中常见的引导失败、卡进度、驱动缺失及硬件兼容性等问题。核心解决路径包括BIOS基础配置（开启UEFI、关闭安全启动及快速启动）、重做安装介质、切换应急安装模式（Rescuing Install）、检查硬盘连接与供电健康状态，以及手动修复老旧设备的EFI引导与网络配置。",
     "tags": [
@@ -73,7 +73,7 @@
     "content_version": 2,
     "source_hash": "6d2a399e014b300a296c61c3be2a8175bbd3555400b1112cc8dd502ae7e1e47f",
     "created_at": "2026-12-24T19:03:07+08:00",
-    "updated_at": "2026-12-25T18:52:55+08:00"
+    "updated_at": "2026-12-26T14:11:23+08:00"
   },
   {
     "id": "40356ac3a3e8",
@@ -5723,7 +5723,7 @@
     "id": "8f265b4c663e",
     "url": "https://club.fnnas.com/forum.php?mod=viewthread\u0026tid=33798",
     "source_type": "url",
-    "category": "新手入门",
+    "category": "问题处理",
     "title": "飞牛fnOS开机进入应急模式的修复办法",
     "summary": "本文针对飞牛私有云（fnOS）因异常断电或强制关机导致系统分区文件系统损坏、开机卡在应急模式（Emergency Mode）的问题，提供了通过fsck命令手动修复文件系统并重启的解决步骤，同时梳理了死机排查及硬件故障确认的相关建议。",
     "tags": [
@@ -5776,13 +5776,13 @@
     "content_version": 2,
     "source_hash": "7b2eae14542237565cfea7f9bd10c9a53c74ad703961fdc916f595e0dd733cdb",
     "created_at": "2026-12-25T03:05:32+08:00",
-    "updated_at": "2026-12-25T18:52:04+08:00"
+    "updated_at": "2026-12-26T14:11:13+08:00"
   },
   {
     "id": "2be6f9b09699",
     "url": "https://club.fnnas.com/forum.php?mod=viewthread\u0026tid=17830",
     "source_type": "url",
-    "category": "新手入门",
+    "category": "问题处理",
     "title": "飞牛OS重置密码与无有线网卡WiFi配置教程",
     "summary": "本文梳理了飞牛OS在忘记管理员密码及无有线网卡环境下的初始化与网络配置方法。通过进入Linux单用户模式重新挂载根目录为读写状态，可重置指定用户或root密码。针对无网线设备，可通过命令行配置Wi-Fi连接，或利用手机USB网络共享作为临时虚拟有线网口完成激活。",
     "tags": [
@@ -5852,7 +5852,7 @@
     "content_version": 2,
     "source_hash": "99965c497d5ebe9f03c02be3c65501e215786abdd8179ab7e100b73237818426",
     "created_at": "2026-12-25T03:05:46+08:00",
-    "updated_at": "2026-12-25T18:58:10+08:00"
+    "updated_at": "2026-12-26T14:10:53+08:00"
   },
   {
     "id": "1e13e94e696e",
@@ -5920,61 +5920,68 @@
     "url": "https://club.fnnas.com/forum.php?mod=viewthread\u0026tid=40685",
     "source_type": "url",
     "category": "问题处理",
-    "title": "fnOS存储空间显示16EB故障修复指南",
-    "summary": "本文针对fnOS系统因快照配额异常导致存储空间异常显示为已使用16EB、引发相册无法初始化、AI模型无法安装及APP无法创建文件夹等问题，提供了通过后台进入root环境执行btrfs配额重新扫描命令以恢复存储空间的具体操作步骤。",
+    "title": "存储空间显示16EB的排查与恢复",
+    "summary": "本文说明飞牛私有云（fnOS）存储空间已使用显示为16EB的异常原因与修复方法：该问题通常由快照配额异常引起，会导致相册无法初始化、AI模型无法安装、APP端无法创建文件夹。解决方式是进入系统后台并切换到root环境，对对应存储空间执行btrfs配额重新扫描命令，执行成功后即可恢复正常。",
     "tags": [
       "fnOS",
+      "存储空间",
+      "16EB",
       "btrfs",
-      "存储修复",
-      "NAS教程"
+      "故障排查"
     ],
     "key_points": [
-      "确认故障现象为存储空间已使用显示为16EB，常伴随相册无法初始化、无法安装AI模型或APP无法建文件夹",
-      "连接显示器登录系统后台命令行，输入管理员账号与密码登录",
-      "执行sudo -i命令并输入密码切换至root权限环境",
-      "执行btrfs quota rescan -w /volx命令（x替换为异常的存储空间编号）重新扫描配额恢复"
+      "故障现象包括相册无法初始化、无法安装AI模型、APP端无法创建文件夹。",
+      "排查结果为快照配额异常，导致存储空间已使用显示为16EB。",
+      "需要连接显示器进入系统后台，先用管理员账号登录，再执行sudo -i切换到root。",
+      "对异常存储空间执行btrfs quota rescan -w /volx，其中x为对应存储空间编号。",
+      "例如存储空间1异常，则执行btrfs quota rescan -w /vol1，执行成功后即可恢复。"
     ],
     "cards": [
       {
-        "id": "4d49ee3f",
-        "question": "存储空间显示已使用16EB是由什么原因引起的？",
-        "answer": "该问题是由于系统的快照配额出现异常导致的。"
+        "id": "291035ca",
+        "question": "存储空间显示16EB会导致哪些问题？",
+        "answer": "可能导致相册无法正常初始化、无法安装AI模型、APP端无法创建文件夹等情况。"
       },
       {
-        "id": "cad0290d",
-        "question": "存储空间异常显示16EB会导致哪些功能受限？",
-        "answer": "会导致相册无法正常初始化、无法安装AI模型以及APP端无法创建文件夹等问题。"
+        "id": "265371c1",
+        "question": "16EB异常是什么原因引起的？",
+        "answer": "经排查为快照配额异常导致存储空间已使用显示为16EB。"
       },
       {
-        "id": "9c96bf05",
-        "question": "执行配额修复命令前需要什么权限？",
-        "answer": "需要通过命令行执行sudo -i切换进入root用户环境。"
+        "id": "64ec3043",
+        "question": "如何进入root环境执行修复命令？",
+        "answer": "连接显示器进入系统后台，在login输入管理员账号并输入密码登录，然后执行sudo -i切换到root。"
       },
       {
-        "id": "f8725c47",
-        "question": "修复存储空间1显示16EB的具体命令是什么？",
-        "answer": "具体命令为btrfs quota rescan -w /vol1。"
+        "id": "8b16dd2d",
+        "question": "修复16EB异常应执行什么命令？",
+        "answer": "执行btrfs quota rescan -w /volx，其中x为对应的存储空间编号。"
+      },
+      {
+        "id": "aa4598be",
+        "question": "如果存储空间1显示16EB，具体命令是什么？",
+        "answer": "执行btrfs quota rescan -w /vol1。"
       }
     ],
-    "text": "## 故障现象\n\n近期部分用户可能遇到相册无法正常初始化、无法安装AI模型、APP端无法创建文件夹等情况。经排查，该问题为快照配额异常导致存储空间已使用显示为“16EB”。\n\n安装AI模型时显示：\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201mqeaiqgg5bbviiga.png)\n\nAPP端创建文件夹时显示：\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201hhsbdbdspqkp8bvb.png)\n\n## 恢复操作流程\n\n执行修复命令需要进入root环境进行操作，以下为进入系统后台及执行修复的具体流程：\n\n### 1. 进入系统后台命令行\n连接显示器进入系统后台，在login处输入管理员账号并回车，在Password处输入密码完成登录。\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201xdtf0zrf0iwrmr4d.png)\n\n### 2. 切换到root用户\n输入以下命令并回车，切换至root环境：\n```bash\nsudo -i\n```\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201c0jeeuyysviuciue.png)\n\n### 3. 执行重新扫描命令\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201sk2eszbywmisbezy.png)\n\n在root环境下执行配额重新扫描命令：\n```bash\nbtrfs quota rescan -w /volx\n```\n**注意事项**：命令中的`x`代表对应的存储空间编号。例如：若系统显示“存储空间1已使用16EB”，则对应命令为：\n```bash\nbtrfs quota rescan -w /vol1\n```\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201hyjarza3l6o6mhvj.png)\n\n## 修复结果\n\n命令执行成功后即可恢复正常的存储空间容量显示与相关系统功能。",
+    "text": "## 问题现象\n\n近期部分用户反馈出现以下情况：\n\n- 相册无法正常初始化\n- 无法安装AI模型\n- APP端无法创建文件夹\n\n安装AI模型时显示：\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201mqeaiqgg5bbviiga.png)\n\nAPP端创建文件夹时显示：\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201hhsbdbdspqkp8bvb.png)\n\n经过排查，该问题由快照配额异常导致，存储空间变为已使用“16EB”。\n\n## 进入root环境\n\n执行命令需要先进入root环境。以下以进入系统后台命令行页面作为演示。\n\n1. 连接显示器进入系统后台。\n2. 在login输入管理员账号并回车。\n3. 在Password中输入密码。\n4. 登录成功后，执行以下命令切换到root：\n\n```bash\nsudo -i\n```\n\n登录成功后显示：\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201xdtf0zrf0iwrmr4d.png)\n\n执行sudo -i：\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201c0jeeuyysviuciue.png)\n\n## 执行修复命令\n\n对异常存储空间执行btrfs配额重新扫描：\n\n```bash\nbtrfs quota rescan -w /volx\n```\n\n其中，x为对应的存储空间编号。例如，若显示“存储空间1已使用16EB”，则x为存储空间1，应执行：\n\n```bash\nbtrfs quota rescan -w /vol1\n```\n\n执行命令：\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201sk2eszbywmisbezy.png)\n\n执行成功即可恢复：\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201hyjarza3l6o6mhvj.png)\n\n## 注意事项\n\n- 执行命令前需先进入root环境。\n- 命令中的/volx需替换为实际异常存储空间，例如存储空间1对应/vol1。\n- 执行成功后存储空间显示即可恢复。",
     "chunks": [
       {
-        "text": "## 故障现象\n\n近期部分用户可能遇到相册无法正常初始化、无法安装AI模型、APP端无法创建文件夹等情况。经排查，该问题为快照配额异常导致存储空间已使用显示为“16EB”。\n\n安装AI模型时显示：\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201mqeaiqgg5bbviiga.png)\n\nAPP端创建文件夹时显示：\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201hhsbdbdspqkp8bvb.png)\n\n## 恢复操作流程\n\n执行修复命令需要进入root环境进行操作，以下为进入系统后台及执行修复的具体流程：\n\n### 1. 进入系统后台命令行\n连接显示器进入系统后台，在login处输入管理员账号并回车，在Password处输入密码完成登录。\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201xdtf0zrf0iwrmr4d.png)\n\n### 2. 切换到root用户\n输入以下命令并回车，切换至root环境：\n```bash\nsudo -i\n```\n\n![](https://club.fnnas.com/data/attachment"
+        "text": "## 问题现象\n\n近期部分用户反馈出现以下情况：\n\n- 相册无法正常初始化\n- 无法安装AI模型\n- APP端无法创建文件夹\n\n安装AI模型时显示：\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201mqeaiqgg5bbviiga.png)\n\nAPP端创建文件夹时显示：\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201hhsbdbdspqkp8bvb.png)\n\n经过排查，该问题由快照配额异常导致，存储空间变为已使用“16EB”。\n\n## 进入root环境\n\n执行命令需要先进入root环境。以下以进入系统后台命令行页面作为演示。\n\n1. 连接显示器进入系统后台。\n2. 在login输入管理员账号并回车。\n3. 在Password中输入密码。\n4. 登录成功后，执行以下命令切换到root：\n\n```bash\nsudo -i\n```\n\n登录成功后显示：\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201xdtf0zrf0iwrmr4d.png)\n\n执行sudo -i：\n\n![](https://club.fnnas.com/data/att"
       },
       {
-        "text": "命令并回车，切换至root环境：\n```bash\nsudo -i\n```\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201c0jeeuyysviuciue.png)\n\n### 3. 执行重新扫描命令\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201sk2eszbywmisbezy.png)\n\n在root环境下执行配额重新扫描命令：\n```bash\nbtrfs quota rescan -w /volx\n```\n**注意事项**：命令中的`x`代表对应的存储空间编号。例如：若系统显示“存储空间1已使用16EB”，则对应命令为：\n```bash\nbtrfs quota rescan -w /vol1\n```\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201hyjarza3l6o6mhvj.png)\n\n## 修复结果\n\n命令执行成功后即可恢复正常的存储空间容量显示与相关系统功能。"
+        "text": "/23/113201xdtf0zrf0iwrmr4d.png)\n\n执行sudo -i：\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201c0jeeuyysviuciue.png)\n\n## 执行修复命令\n\n对异常存储空间执行btrfs配额重新扫描：\n\n```bash\nbtrfs quota rescan -w /volx\n```\n\n其中，x为对应的存储空间编号。例如，若显示“存储空间1已使用16EB”，则x为存储空间1，应执行：\n\n```bash\nbtrfs quota rescan -w /vol1\n```\n\n执行命令：\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201sk2eszbywmisbezy.png)\n\n执行成功即可恢复：\n\n![](https://club.fnnas.com/data/attachment/forum/202510/23/113201hyjarza3l6o6mhvj.png)\n\n## 注意事项\n\n- 执行命令前需先进入root环境。\n- 命令中的/volx需替换为实际异常存储空间，例如存储空间1对应/vol1。\n- 执行成功后存储空间显示即可恢复。"
       }
     ],
     "content_version": 2,
     "source_hash": "7a3873a0f561d4f5f5e686b45fa055f41fee501c3e5c70e91cf8045685149213",
     "created_at": "2026-12-25T03:27:02+08:00",
-    "updated_at": "2026-12-25T18:59:04+08:00"
+    "updated_at": "2026-12-26T13:57:48+08:00"
   },
   {
     "id": "a5b0ba27ed80",
     "url": "https://club.fnnas.com/forum.php?mod=viewthread\u0026tid=19534",
     "source_type": "url",
-    "category": "问题处理",
+    "category": "新手入门",
     "title": "Linear与RAID技术科普及坏盘数据救助指南",
     "summary": "本文介绍了Linear线性模式与主流RAID阵列的基础定义、容量机制与安全特性，指出Linear无冗余且坏盘风险高，RAID亦非绝对安全。同时详细给出了两类存储在硬盘损坏时的应急处置、命令行修复与专业扫盘恢复步骤，强调预防监控与3-2-1备份原则。",
     "tags": [
@@ -6040,66 +6047,88 @@
     "content_version": 2,
     "source_hash": "de50cfd3c7614fcb02fa78d557b2a7ee7de124edff502bca9d7bade3800d5d62",
     "created_at": "2026-12-25T03:28:30+08:00",
-    "updated_at": "2026-12-25T18:59:44+08:00"
+    "updated_at": "2026-12-26T14:10:22+08:00"
   },
   {
     "id": "5975642df39c",
     "url": "https://club.fnnas.com/forum.php?mod=viewthread\u0026tid=16940",
     "source_type": "url",
     "category": "问题处理",
-    "title": "fnOS与Linux下RAID丢盘手动排查与修复教程",
-    "summary": "本指南面向在飞牛私有云（fnOS）或通用Linux环境下遭遇RAID阵列丢盘、存储空间损坏的用户。内容基于mdadm工具，梳理了通过SSH终端定位故障阵列、检查磁盘事件计数器（events）、强制降级重新组装阵列并重新挂载恢复数据的标准操作步骤及排错注意事项。",
+    "title": "RAID丢盘手动修复方法",
+    "summary": "本文给出飞牛 fnOS 下 RAID 丢盘后的 SSH 手动修复流程：用 mdadm 定位不活跃阵列并检查各盘 Event，停止故障阵列，以正常盘强制重组降级阵列，再在 WebUI 挂载并把异常盘加回。强调先确认阵列路径、root 权限和命令空格，修复后立即备份；硬件掉盘需检查数据线、电源。",
     "tags": [
-      "RAID修复",
+      "RAID",
       "mdadm",
-      "fnOS",
-      "存储运维"
+      "飞牛fnOS",
+      "数据恢复",
+      "存储修复"
     ],
     "key_points": [
-      "使用 root 权限执行 mdadm -Ds 确认故障阵列名称及 INACTIVE 状态。",
-      "通过 mdadm --examine 检查各盘 events 计数，定位事件落后导致掉盘的故障盘。",
-      "先停止当前不可用的阵列（mdadm --stop），若提示占用需排查进程或存储挂载。",
-      "使用 mdadm --assemble --force -v 搭配正常盘强制降级组装阵列，确保数据可读。",
-      "阵列恢复后在 WEBUI 或命令行挂载，最后将故障盘重新同步加入阵列。"
+      "SSH 用 root 或 sudo -i 执行 mdadm -Ds，找 INACTIVE-ARRAY，确认实际阵列路径；用 lsblk -fp 查看硬盘。",
+      "用 mdadm --examine /dev/sdX1 查看各盘 Events，找出事件异常的磁盘；RAID5 可丢一盘时，用正常盘强制重组降级阵列。",
+      "先 mdadm --stop /dev/mdX 停故障阵列，再 mdadm --assemble --force -v /dev/mdX /dev/sda1 /dev/sdb1 重建；成功后 WebUI 挂载并加回异常盘。",
+      "命令需 root 权限并注意空格；阵列路径以 mdadm -Ds 输出为准，不一定是 /dev/md126。",
+      "stop 提示 exclusive access 时检查阵列是否仍在使用、挂载或卷组活跃；examine 报 -e mode 时可用 mdadm --misc --examine。",
+      "修复后立即备份；组 RAID 建议配 UPS；反复掉盘检查数据线、电源和硬件，旧盘不要立即拔插改变接口。"
     ],
     "cards": [
       {
-        "id": "8a775782",
-        "question": "如何确认是哪个磁盘故障导致 RAID 阵列离线？",
-        "answer": "对各磁盘分区执行 mdadm --examine /dev/sdX1 查看 events 计数。若事件计数值不一致（例如两块盘为30，一块盘为28），则计数值偏低的磁盘即为导致阵列报错脱机的问题盘。"
+        "id": "c37ca80d",
+        "question": "第一步命令提示未找到命令怎么办？",
+        "answer": "确认已用 root 或先执行 sudo -i 提权，并注意命令中的空格；先执行 mdadm -Ds 查看阵列。"
       },
       {
-        "id": "20ec71fd",
-        "question": "执行停止阵列 mdadm --stop 时报错占用怎么办？",
-        "answer": "出现 Cannot get exclusive access 报错通常是因为文件系统仍在挂载、后台有读写进程或处于活动逻辑卷组中。需先解除挂载、停止相关读写服务，再执行停止命令。"
+        "id": "65c92698",
+        "question": "怎么确定故障 RAID 的阵列路径？",
+        "answer": "执行 mdadm -Ds，找到带 INACTIVE-ARRAY 的阵列，路径可能是 /dev/md126 或 /dev/md/0，以实际输出为准。"
       },
       {
-        "id": "dc974a67",
-        "question": "执行 mdadm --examine 提示参数或模式错误如何处理？",
-        "answer": "部分系统或旧版本 mdadm 工具要求明确指定运行模式，可在命令中显式加入模式参数，例如执行 mdadm --misc --examine /dev/sda1。"
+        "id": "c0fec405",
+        "question": "如何判断哪块盘导致 RAID 故障？",
+        "answer": "分别执行 mdadm --examine /dev/sda1 等查看 Events。若多数盘 Events 一致、某盘不同，则该盘事件异常。"
       },
       {
-        "id": "6238a338",
-        "question": "RAID 阵列掉盘后换盘或拔插硬盘有什么注意事项？",
-        "answer": "掉盘后不要盲目连续拔插硬盘或随意更改盘位接口，避免导致系统无法正确识别原有分区与新盘；更换硬盘前建议关机操作，阵列成功降级挂载后应优先将核心数据完整备份。"
+        "id": "7ecd5822",
+        "question": "停止阵列提示 Cannot get exclusive access 怎么处理？",
+        "answer": "说明阵列仍被使用、已挂载或有活跃卷组。需先在存储/WebUI 停用或排查占用，再执行 mdadm --stop。"
+      },
+      {
+        "id": "7ea15a29",
+        "question": "mdadm --examine 报 -e does not set the mode 怎么办？",
+        "answer": "加上模式执行：mdadm --misc --examine /dev/sda1。"
+      },
+      {
+        "id": "814f0d45",
+        "question": "RAID5 丢一块盘还能修吗？",
+        "answer": "可以。用其余正常盘强制重组降级阵列，恢复后在 WebUI 挂载，再把异常盘加回。"
+      },
+      {
+        "id": "d55ba4b5",
+        "question": "修复成功后要注意什么？",
+        "answer": "立即备份数据；组 RAID 建议配 UPS。若反复掉盘，先检查数据线、电源和硬件。"
+      },
+      {
+        "id": "b5a822cb",
+        "question": "旧盘拔插后阵列不识别怎么办？",
+        "answer": "有回帖经验认为旧盘不要马上拔掉或改变接口，先关机，新增硬盘修复后再拔；但仍应先备份并排查硬件。"
       }
     ],
-    "text": "## 一、故障阵列与磁盘状态排查\n\n在系统出现存储空间损坏或掉盘时，先通过 SSH 登录终端，切换至 root 账户（如权限不足可执行 `sudo -i` 提权）。\n\n1. 列出当前所有软 RAID 阵列：\n```bash\nmdadm -Ds\n```\n找到状态异常的阵列。状态标记为 `INACTIVE-ARRAY` 的即为当前未激活或发生故障的 RAID 阵列，并记录其设备路径（如 `/dev/md126` 或 `/dev/md0`）。\n\n2. 查看当前系统的物理硬盘与分区信息：\n```bash\nlsblk -fp\n```\n\n## 二、比对磁盘事件确定故障盘\n\n以 RAID5 阵列为例，通过检查阵列中各个分区的超级块信息，确认事件计数（Events）：\n\n```bash\nmdadm --examine /dev/sda1\n```\n*(注：若执行提示模式错误，可补充参数执行 `mdadm --misc --examine /dev/sda1`)*\n\n![163236448a7f0ffbea12a1add359552.png](https://club.fnnas.com/data/attachment/forum/202503/01/173840vgw2bbwegutc2wtk.png)\n\n**判断逻辑：**\n假设 3 块磁盘组成的 RAID5，查询后 `sda1` 的 events 为 30，`sdb1` 的 events 为 30，而 `sdc1` 的 events 为 28，说明 `sdc1` 因写入落后或报错导致整个阵列降级/失效。RAID5 允许缺失一块盘，可先剔除掉落后的盘，使用状态一致的磁盘重新拉起阵列。\n\n## 三、停止异常阵列\n\n在重新组装前，需先停用处于异常状态的阵列设备：\n\n```bash\nmdadm --stop /dev/md126\n```\n*(请将 `/dev/md126` 替换为第一步中实际查出的故障阵列路径)*\n\n**注意事项：**\n若提示 `mdadm: Cannot get exclusive access to /dev/mdX`，表明有进程正在占用、文件系统未卸载或存储卷仍处于读写状态。必须确保读写进程结束、取消占用后再执行停止命令。\n\n## 四、强制降级组装阵列\n\n使用事件计数完好的两块磁盘，强制重新组装降级的阵列：\n\n```bash\nmdadm --assemble --force -v /dev/md126 /dev/sda1 /dev/sdb1\n```\n此命令会忽略部分不一致标记，强行激活由 `sda1` 和 `sdb1` 组成的降级阵列。\n\n##五、验证恢复并挂载数据\n\n1. 检查阵列当前状态：\n```bash\nmdadm -Ds\n```\n\n2. 挂载与回填：\n阵列状态恢复正常后，可在 fnOS 系统 WEBUI 界面点击挂载存储空间。数据恢复可读后，**务必第一时间将关键资料冷备份**。确认安全后，再将落后或更换的新盘（如 `sdc1`）重新添加进阵列进行数据同步重建。\n\n## 六、硬件运维建议\n\n- **异常断电防范**：软 RAID 对异常掉电敏感，建议为 NAS 设备配备 UPS 不间断电源。\n- **硬件接口排查**：若频繁发生磁盘重复拔插、识别丢失或只读，需优先检查供电能力（如多盘位电源功率）及 SATA 数据线/背板接触是否稳固。",
+    "text": "## 一、找出有问题的阵列\n\nSSH 下使用 root 账号（或先执行 `sudo -i` 提权）执行：\n\n```bash\nmdadm -Ds\n```\n\n该命令会列出全部阵列。输出中带 `INACTIVE-ARRAY` 的即不活跃 RAID。用以下命令查看硬盘信息：\n\n```bash\nlsblk -fp\n```\n\n\u003e 阵列路径以 `mdadm -Ds` 实际输出为准，常见为 `/dev/md126` 或 `/dev/md/0`，不要直接套用。\n\n## 二、查看阵列中每块磁盘状态，确定 Event\n\n```bash\nmdadm --examine /dev/sda1\n```\n\n![163236448a7f0ffbea12a1add359552.png](https://club.fnnas.com/data/attachment/forum/202503/01/173840vgw2bbwegutc2wtk.png)\n\n示例：3 盘 RAID5 中，`sda1` 的 Events 为 30、`sdb1` 为 30、`sdc1` 为 28，说明 `sdc1` 事件异常导致 RAID 故障。RAID5 允许丢一块盘，可用 `sda1` 和 `sdb1` 先重建降级阵列，再把 `sdc1` 加回。\n\n若执行报错 `mdadm: -e does not set the mode, and so cannot be the first option`，可加模式执行：\n\n```bash\nmdadm --misc --examine /dev/sda1\n```\n\n## 三、停止原来的 RAID\n\n确认故障阵列路径后再执行，切勿选错 `/dev/mdX`：\n\n```bash\nmdadm --stop /dev/md126\n```\n\n若提示 `Cannot get exclusive access to /dev/md0`、`Perhaps a running process, mounted filesystem or active volume group?`，说明阵列仍在使用、已挂载或卷组活跃；需先停用/排查占用，再停止。\n\n## 四、强制重建\n\n用正常盘强制重组降级阵列（示例中为 `sda1`、`sdb1`）：\n\n```bash\nmdadm --assemble --force -v /dev/md126 /dev/sda1 /dev/sdb1\n```\n\n## 五、确认阵列已重建\n\n```bash\nmdadm -Ds\n```\n\n阵列恢复成功后，在 WebUI 点击挂载；随后再把异常盘（示例中的 `sdc1`）恢复/加回。其他 RAID 形式也可参考此方法。\n\n## 注意事项与排错\n\n- 必须使用 root 或 `sudo -i` 提权；输入命令注意空格。\n- 先执行 `mdadm -Ds` 确认阵列路径；不要想当然用 `/dev/md126`。\n- 操作前尽量先备份；修复成功后立即备份数据。\n- 组 RAID 建议配 UPS，避免突然停电导致阵列异常。\n- 反复掉盘、不识别盘时，先检查数据线、电源和硬件；有回帖经验认为旧盘不要马上拔掉或改变接口，先关机，新增硬盘修复后再拔，但应先备份并排查硬件。\n- 回帖中有人按教程强制重建成功后恢复挂载；也有“看着正常但挂不上”的情况，未给出通用结论，需结合具体阵列和硬件排查。",
     "chunks": [
       {
-        "text": "## 一、故障阵列与磁盘状态排查\n\n在系统出现存储空间损坏或掉盘时，先通过 SSH 登录终端，切换至 root 账户（如权限不足可执行 `sudo -i` 提权）。\n\n1. 列出当前所有软 RAID 阵列：\n```bash\nmdadm -Ds\n```\n找到状态异常的阵列。状态标记为 `INACTIVE-ARRAY` 的即为当前未激活或发生故障的 RAID 阵列，并记录其设备路径（如 `/dev/md126` 或 `/dev/md0`）。\n\n2. 查看当前系统的物理硬盘与分区信息：\n```bash\nlsblk -fp\n```\n\n## 二、比对磁盘事件确定故障盘\n\n以 RAID5 阵列为例，通过检查阵列中各个分区的超级块信息，确认事件计数（Events）：\n\n```bash\nmdadm --examine /dev/sda1\n```\n*(注：若执行提示模式错误，可补充参数执行 `mdadm --misc --examine /dev/sda1`)*\n\n![163236448a7f0ffbea12a1add359552.png](https://club.fnnas.com/data/attachment/forum/202503/01/173840vgw2bbwegutc2wtk.png)\n\n**判断逻辑：**\n假设 3 块磁盘组成的 RAID5，查询后 `sda1` 的 events"
+        "text": "## 一、找出有问题的阵列\n\nSSH 下使用 root 账号（或先执行 `sudo -i` 提权）执行：\n\n```bash\nmdadm -Ds\n```\n\n该命令会列出全部阵列。输出中带 `INACTIVE-ARRAY` 的即不活跃 RAID。用以下命令查看硬盘信息：\n\n```bash\nlsblk -fp\n```\n\n\u003e 阵列路径以 `mdadm -Ds` 实际输出为准，常见为 `/dev/md126` 或 `/dev/md/0`，不要直接套用。\n\n## 二、查看阵列中每块磁盘状态，确定 Event\n\n```bash\nmdadm --examine /dev/sda1\n```\n\n![163236448a7f0ffbea12a1add359552.png](https://club.fnnas.com/data/attachment/forum/202503/01/173840vgw2bbwegutc2wtk.png)\n\n示例：3 盘 RAID5 中，`sda1` 的 Events 为 30、`sdb1` 为 30、`sdc1` 为 28，说明 `sdc1` 事件异常导致 RAID 故障。RAID5 允许丢一块盘，可用 `sda1` 和 `sdb1` 先重建降级阵列，再把 `sdc1` 加回。\n\n若执行报错 `mdadm: -e does not set the mode, and so"
       },
       {
-        "text": "/01/173840vgw2bbwegutc2wtk.png)\n\n**判断逻辑：**\n假设 3 块磁盘组成的 RAID5，查询后 `sda1` 的 events 为 30，`sdb1` 的 events 为 30，而 `sdc1` 的 events 为 28，说明 `sdc1` 因写入落后或报错导致整个阵列降级/失效。RAID5 允许缺失一块盘，可先剔除掉落后的盘，使用状态一致的磁盘重新拉起阵列。\n\n## 三、停止异常阵列\n\n在重新组装前，需先停用处于异常状态的阵列设备：\n\n```bash\nmdadm --stop /dev/md126\n```\n*(请将 `/dev/md126` 替换为第一步中实际查出的故障阵列路径)*\n\n**注意事项：**\n若提示 `mdadm: Cannot get exclusive access to /dev/mdX`，表明有进程正在占用、文件系统未卸载或存储卷仍处于读写状态。必须确保读写进程结束、取消占用后再执行停止命令。\n\n## 四、强制降级组装阵列\n\n使用事件计数完好的两块磁盘，强制重新组装降级的阵列：\n\n```bash\nmdadm --assemble --force -v /dev/md126 /dev/sda1 /dev/sdb1\n```\n此命令会忽略部分不一致标记，强行激活由 `sda1` 和 `sdb1` 组成的降级阵列。\n\n##五、验证"
+        "text": "` 和 `sdb1` 先重建降级阵列，再把 `sdc1` 加回。\n\n若执行报错 `mdadm: -e does not set the mode, and so cannot be the first option`，可加模式执行：\n\n```bash\nmdadm --misc --examine /dev/sda1\n```\n\n## 三、停止原来的 RAID\n\n确认故障阵列路径后再执行，切勿选错 `/dev/mdX`：\n\n```bash\nmdadm --stop /dev/md126\n```\n\n若提示 `Cannot get exclusive access to /dev/md0`、`Perhaps a running process, mounted filesystem or active volume group?`，说明阵列仍在使用、已挂载或卷组活跃；需先停用/排查占用，再停止。\n\n## 四、强制重建\n\n用正常盘强制重组降级阵列（示例中为 `sda1`、`sdb1`）：\n\n```bash\nmdadm --assemble --force -v /dev/md126 /dev/sda1 /dev/sdb1\n```\n\n## 五、确认阵列已重建\n\n```bash\nmdadm -Ds\n```\n\n阵列恢复成功后，在 WebUI 点击挂载；随后再把异常盘（示例中的 `sdc1`）恢复/"
       },
       {
-        "text": "126 /dev/sda1 /dev/sdb1\n```\n此命令会忽略部分不一致标记，强行激活由 `sda1` 和 `sdb1` 组成的降级阵列。\n\n##五、验证恢复并挂载数据\n\n1. 检查阵列当前状态：\n```bash\nmdadm -Ds\n```\n\n2. 挂载与回填：\n阵列状态恢复正常后，可在 fnOS 系统 WEBUI 界面点击挂载存储空间。数据恢复可读后，**务必第一时间将关键资料冷备份**。确认安全后，再将落后或更换的新盘（如 `sdc1`）重新添加进阵列进行数据同步重建。\n\n## 六、硬件运维建议\n\n- **异常断电防范**：软 RAID 对异常掉电敏感，建议为 NAS 设备配备 UPS 不间断电源。\n- **硬件接口排查**：若频繁发生磁盘重复拔插、识别丢失或只读，需优先检查供电能力（如多盘位电源功率）及 SATA 数据线/背板接触是否稳固。"
+        "text": "# 五、确认阵列已重建\n\n```bash\nmdadm -Ds\n```\n\n阵列恢复成功后，在 WebUI 点击挂载；随后再把异常盘（示例中的 `sdc1`）恢复/加回。其他 RAID 形式也可参考此方法。\n\n## 注意事项与排错\n\n- 必须使用 root 或 `sudo -i` 提权；输入命令注意空格。\n- 先执行 `mdadm -Ds` 确认阵列路径；不要想当然用 `/dev/md126`。\n- 操作前尽量先备份；修复成功后立即备份数据。\n- 组 RAID 建议配 UPS，避免突然停电导致阵列异常。\n- 反复掉盘、不识别盘时，先检查数据线、电源和硬件；有回帖经验认为旧盘不要马上拔掉或改变接口，先关机，新增硬盘修复后再拔，但应先备份并排查硬件。\n- 回帖中有人按教程强制重建成功后恢复挂载；也有“看着正常但挂不上”的情况，未给出通用结论，需结合具体阵列和硬件排查。"
       }
     ],
     "content_version": 2,
     "source_hash": "01864cab381dbf6267103d2a4c9e0d65bce19a1c39ef72d977dc8d7bd7ae3562",
     "created_at": "2026-12-25T03:28:43+08:00",
-    "updated_at": "2026-12-25T18:54:15+08:00"
+    "updated_at": "2026-12-26T13:58:24+08:00"
   },
   {
     "id": "42025b370ffb",
@@ -6169,125 +6198,170 @@
     "url": "https://club.fnnas.com/forum.php?mod=viewthread\u0026tid=20985",
     "source_type": "url",
     "category": "新手入门",
-    "title": "关于SSD缓存的选择与维护攻略",
-    "summary": "本文针对飞牛私有云fnOS系统，系统分析了Btrfs文件系统下使用SSD作为缓存的优缺点及适用场景。文章详细列出了推荐与谨慎开启SSD缓存的业务特征，提供了只读与读写模式的硬件配置和容量规划建议，并明确强调了SSD缓存的安全拆除流程、禁止操作清单以及缓存损坏时的具体修复与应急处理方案。",
+    "title": "飞牛SSD缓存选择与维护指南",
+    "summary": "本文梳理Btrfs文件系统使用SSD缓存的优缺点，说明只读/读写缓存的适用场景与配置建议，并强调安全拆除缓存、避免热插拔和直接格式化的操作规范。同时给出缓存损坏后的修复路径，以及容量预留、同步等待等维护要点，帮助降低存储空间丢失风险。",
     "tags": [
-      "飞牛fnOS",
       "SSD缓存",
+      "飞牛fnOS",
+      "Btrfs",
       "NAS存储",
-      "Btrfs"
+      "数据安全"
     ],
     "key_points": [
-      "根据业务需求选择缓存模式：纯读取场景建议单盘部署只读缓存；读写缓存必须至少两块SSD组建RAID 1。",
-      "预留20%以上SSD冗余空间以减缓闪存磨损并维持性能，元数据缓存建议容量不小于100GB。",
-      "拔除SSD或维护存储空间前，必须在系统界面中先完整移除绑定的SSD缓存。",
-      "严禁热插拔缓存硬盘、未移除缓存重装系统或直接格式化缓存盘。",
-      "写回缓存必须配合UPS不间断电源使用，防止意外断电导致未同步数据永久丢失。",
-      "读写缓存出现损坏时切勿直接拔盘，必须通过系统界面尝试修复或删除缓存以激活存储空间。"
+      "只读缓存适合读取密集型场景，单盘即可部署；读写缓存需至少两块SSD组成RAID 1，适合写入较多且对延迟敏感的场景。",
+      "优先选择高耐用性SSD，并预留20%以上冗余空间；元数据缓存建议容量≥100GB。",
+      "对绑定了SSD缓存的存储空间进行操作前，建议先移除SSD缓存；拔缓存盘前必须在所有绑定该缓存的存储空间中移除缓存。",
+      "禁止热插拔有缓存的存储空间硬盘、热插拔或关机拔掉缓存SSD、未移除缓存就重装系统、直接格式化缓存SSD。",
+      "缓存损坏优先使用“尝试修复或删除缓存并尝试激活存储空间”；读写模式务必从界面操作，切勿直接拔SSD。",
+      "删除缓存时若一直同步，不要写入数据，等待同步完成。"
     ],
     "cards": [
       {
-        "id": "e8d6146b",
-        "question": "哪些场景适合开启SSD缓存？哪些场景不建议开启？",
-        "answer": "频繁访问小文件、随机读写密集（如数据库、虚拟机、多人协作）或元数据密集型操作推荐开启；仅用于冷数据备份、大容量连续读写的影音归档等场景提升有限，无需开启。"
+        "id": "25ab89dd",
+        "question": "只读缓存和读写缓存怎么选？",
+        "answer": "只读缓存适合读取密集型场景，无需数据冗余，单盘即可部署；读写缓存适合写入较多但对延迟敏感的场景，需至少两块SSD组成RAID 1以确保容错。"
       },
       {
-        "id": "f55d7452",
-        "question": "只读缓存和读写缓存在部署要求上有何不同？",
-        "answer": "只读缓存无数据丢失风险，单块SSD即可部署；读写缓存涉及未落盘数据暂存，必须至少两块SSD组成RAID 1以确保容错能力，且强烈建议配备UPS。"
+        "id": "c0ad183e",
+        "question": "SSD缓存容量设置多大合理？",
+        "answer": "缓存越大越好，但建议预留20%以上冗余空间做缓冲，避免写满影响速度和寿命；元数据缓存建议容量≥100GB。"
       },
       {
-        "id": "72f8a89e",
-        "question": "SSD缓存容量设置多大比较合适？",
-        "answer": "缓存容量越大命中率越高，元数据缓存建议≥100GB；同时必须预留20%以上的硬盘未分配空间作为缓冲，以保障写入性能并延长闪存寿命。"
+        "id": "33f18b64",
+        "question": "看影音、下载电影和备份相册，有必要用M.2做只读缓存吗？",
+        "answer": "仅大容量顺序读写或冷数据备份场景，SSD缓存提升有限，通常没必要开启；原文回帖也认为此类用途没必要，可留作存储空间。"
       },
       {
-        "id": "0408cad0",
-        "question": "维护或更换硬盘时，正确的SSD缓存拆卸步骤是什么？",
-        "answer": "无论做任何存储空间变更或拔除SSD，必须先在fnOS存储空间界面中彻底解绑并移除该SSD缓存，等待数据同步完成后再进行物理拔除。"
+        "id": "e23029f6",
+        "question": "怎么安全拆除SSD缓存或拔掉缓存盘？",
+        "answer": "任何绑定SSD缓存的存储空间操作前，建议先移除SSD缓存；拔掉缓存硬盘前，必须在所有绑定该硬盘缓存的存储空间中移除缓存。"
       },
       {
-        "id": "da8135d0",
-        "question": "读写缓存出现损坏时应该如何处理？",
-        "answer": "切勿直接拔出SSD，否则会导致部分未同步数据永久丢失；应优先在存储空间界面点击尝试修复或删除缓存并尝试激活存储空间进行处理。"
+        "id": "fe82c15f",
+        "question": "SSD缓存损坏后怎么修复？",
+        "answer": "优先使用存储空间中的“尝试修复或删除缓存并尝试激活存储空间”。读写模式务必从界面操作，切勿直接拔SSD；只读模式若无法修复，可关机移除SSD并重启，再点击“删除缓存并尝试激活存储空间”。"
+      },
+      {
+        "id": "5645256f",
+        "question": "删除SSD缓存时一直同步，无法删除怎么办？",
+        "answer": "不要写入数据，等待同步完成后再删除。"
+      },
+      {
+        "id": "2b84de97",
+        "question": "哪些操作强烈不建议？",
+        "answer": "不要直接热插拔有SSD缓存的存储空间硬盘；不要热插拔或关机拔掉已作为SSD缓存的固态硬盘；不要未移除SSD缓存就重装飞牛系统；不要直接格式化已作为SSD缓存的固态硬盘。"
+      },
+      {
+        "id": "c018218e",
+        "question": "没有UPS保护时能开启写缓存吗？",
+        "answer": "频繁写入且数据安全性要求高时，建议关闭写缓存；若使用机械硬盘为主存储且无UPS保护，建议关闭写缓存以降低断电导致未同步数据丢失的风险。"
       }
     ],
-    "text": "## 一、Btrfs文件系统使用SSD缓存的优缺点分析\n\n### 优点\n1. **性能显著提升**：SSD的随机读写速度远高于机械硬盘（HDD），在数据库、文件服务器等高I/O并发场景中可有效降低延迟。通过LVM Cache或bcache等缓存机制，能显著减少对HDD的直接访问。\n2. **成本效益优化**：相比全固态存储方案，SSD+HDD混合架构能以较低成本兼顾大容量与高响应速度。\n3. **延长HDD寿命**：减少频繁修改小文件时对机械硬盘的写入次数，降低机械磨损。\n\n### 缺点\n1. **SSD寿命与写入压力**：SSD存在擦写寿命限制，作为写缓存时频繁写入会加速闪存颗粒磨损。\n2. **缓存命中率依赖策略**：缓存容量规划过小或算法不匹配会导致命中率低下，产生额外I/O开销。\n3. **数据一致性风险**：采用写回（Write-back）策略时，若遇异常断电或系统崩溃，未刷入HDD的数据可能丢失。\n4. **实现复杂度较高**：Btrfs自身原生机制受限，通常依赖底层第三方工具（如bcache、LVM Cache）实现，增加了运维复杂度。\n5. **硬件成本权衡**：选用高耐用度、带独立DRAM缓存的高性能SSD成本较高。\n\n## 二、SSD缓存适用场景判定\n\n### 推荐开启场景\n- **高频随机读写与小文件交互**：运行虚拟机、数据库、多人协同办公文件服务器等业务。\n- **只读缓存加速**：媒体服务器等以读取为主的场景，单盘部署只读缓存即可加速且无数据丢失风险。\n- **元数据密集型操作**：涉及大量文件检索、索引建立、批量删除或定时备份任务，将元数据固化在SSD缓存中可大幅缩短耗时。\n\n### 建议谨慎或关闭场景\n- **高安全性要求的频繁写入场景**：无UPS电源保障时严禁开启写缓存。\n- **硬件条件受限**：使用低耐用性颗粒（如QLC）或仅能单盘配置读写缓存的环境。\n- **简单大文件顺序存储**：仅用于冷数据归档、影音视频存储与下载等场景，SSD缓存收益极低。\n\n## 三、配置与部署规范\n\n1. **缓存模式**：\n   - **只读缓存**：适合读密集型业务，无冗余要求，单盘即可运行。\n   - **读写缓存**：必须至少采用两块SSD组建RAID 1镜像，以确保单盘损坏时不丢失未回写数据。\n2. **容量与硬件规划**：\n   - 优先选择高耐用性等级（如企业级TLC/MLC）固态硬盘。\n   - 切勿将整盘空间全部划为缓存，**必须预留20%以上的空闲空间**，避免硬盘写满导致性能劣化与加速磨损。\n   - 元数据缓存容量建议**不小于100GB**，避免溢出导致功能失效。\n3. **安全防护**：\n   - 启用Btrfs快照与数据校验功能，配合定期同步策略。\n   - 读写缓存必须接入UPS不间断电源联动关机保护。\n\n## 四、拆卸维护与禁止操作\n\n### 标准拆除流程\n任何涉及绑定了SSD缓存的存储空间操作，**必须首先在系统控制面板中解绑并移除SSD缓存**。确认缓存完全剥离并同步完成后，方可关机或拔出SSD。\n\n### 严禁操作清单\n1. 严禁热插拔绑定了SSD缓存的机械硬盘或存储空间硬盘。\n2. 严禁在运行中热插拔或关机直接拔出正在工作的SSD缓存盘。\n3. 严禁在未移除SSD缓存的情况下直接重装操作系统。\n4. 严禁在外部直接格式化已作为系统缓存使用的SSD。\n\n![cry](https://club.fnnas.com/static/image/smiley/default/cry.gif)\n\n## 五、缓存故障应急修复步骤\n\n1. **读写缓存损坏**：\n   - **切勿直接物理拔除SSD**。读写模式下直接拔盘等于直接丢失部分未同步数据，会导致存储卷受损且极难恢复。\n   - 必须通过fnOS界面，在存储空间管理中选择**尝试修复或删除缓存并尝试激活存储空间**。\n   - 若系统正在同步数据（即使显示低百分比或进度缓慢），请勿写入新数据，耐心等待其回写同步完成。\n2. **只读缓存损坏**：\n   - 优先通过界面执行“尝试修复或删除缓存并尝试激活存储空间”。\n   - 若界面无法修复，可正常关闭NAS电源，物理移除该SSD缓存盘，重新开机后进入系统点击**删除缓存并尝试激活存储空间**。",
+    "text": "## 一、Btrfs 使用 SSD 缓存的优缺点\n\n### 优点\n- **性能显著提升**：SSD随机读写速度远高于HDD，作为缓存可加速频繁访问数据的响应，尤其在数据库、文件服务器等高I/O场景中效果明显。\n- **降低HDD直接访问**：通过缓存策略（如LVM Cache或bcache）可减少对HDD的直接访问，降低延迟并提高并发处理能力。\n- **成本效益优化**：相比全盘使用SSD，仅用SSD作为缓存能以较低成本实现性能提升，适合预算有限但需兼顾容量与速度的场景。\n- **延长HDD寿命**：缓存机制可减少HDD写入次数，尤其是频繁修改小文件的场景，从而降低HDD机械磨损。\n\n### 缺点\n- **SSD寿命与写入压力**：SSD擦写次数有限，作为缓存时频繁写入可能加速闪存磨损，需结合动态平衡技术或高耐用性SSD缓解。\n- **缓存命中率依赖策略**：缓存容量不足或算法不匹配时，命中率低会增加额外I/O开销，反而影响性能。\n- **数据一致性风险**：使用写回缓存（Write-back）时，系统崩溃或断电可能导致缓存中未刷新数据丢失，需依赖UPS或定期同步机制降低风险。\n- **实现复杂度较高**：Btrfs本身不直接支持SSD缓存，需依赖第三方工具（如bcache、LVM Cache）实现，增加配置和维护复杂度。\n- **成本与容量权衡**：高性能SSD（如带DRAM缓存型号）价格较高，可能抵消部分成本优势。\n\n## 二、是否该开启 SSD 缓存\n\n### 推荐开启的场景\n- 需要加速随机读写性能：频繁访问小文件或随机读写的场景（如数据库、虚拟机、多人协作文件服务器），SSD缓存可显著降低延迟并提升I/O吞吐量。\n- 只读缓存适合以读取为主的应用（如媒体服务器），可减少HDD机械磨损。\n- 混合存储架构优化成本：同时使用SSD和HDD的NAS或服务器中，SSD缓存能以较低成本平衡容量与速度。\n- 元数据密集型操作：大量文件索引、批量删除或备份（如Hyper Backup）时，将Btrfs元数据固定到SSD缓存可缩短操作时间。\n\n### 建议谨慎或关闭的场景\n- 频繁写入且数据安全性要求高：读写缓存会因频繁写入加速闪存磨损，且断电或系统崩溃时可能导致未同步数据丢失。\n- 若使用机械硬盘为主存储且无UPS保护，建议关闭写缓存。\n- SSD硬件条件不足：低耐用性SSD（如QLC颗粒）或单盘配置的读写缓存，可能因寿命问题导致性能下降甚至故障。\n- 缓存容量不足时，命中率低会引发额外I/O开销，反而拖累性能。\n- 简单存储需求：仅需大容量顺序读写（如冷数据备份、视频归档），SSD缓存性能提升有限，无需开启。\n\n## 三、配置建议\n\n### 模式选择\n- **只读缓存**：适合读取密集型场景，无需数据冗余，单盘即可部署。\n- **读写缓存**：需至少两块SSD组成RAID 1，确保容错能力，适合写入较多但对延迟敏感的场景。\n\n### 硬件与容量规划\n- 优先选择高耐用性SSD（如企业级TLC/MLC），并预留20%以上冗余空间以延长寿命。\n- 元数据缓存需较大容量，建议≥100GB，避免因容量不足导致功能失效。\n- 缓存容量越大越好，但应预留20%以上空间做缓冲；硬盘写满会影响速度和寿命。\n\n### 数据保护措施\n- 启用Btrfs数据校验与快照功能，配合定期同步策略，降低缓存数据丢失风险。\n- 对关键业务系统，建议搭配UPS电源保障缓存数据安全。\n\n## 四、拆除SSD缓存与拔掉SSD硬盘的注意事项\n\n任何对于绑定了SSD缓存的存储空间的操作，建议首先移除SSD缓存。如果要拔掉SSD缓存硬盘，一定要先在所有绑定了该硬盘缓存的存储空间中移除SSD缓存。\n\n## 五、强烈不建议的操作\n\n1. 直接热插拔有SSD缓存的存储空间硬盘。\n2. 直接热插拔或者关机拔掉已经作为SSD缓存的固态硬盘。\n3. 未移除SSD缓存就重装飞牛系统。\n4. 直接格式化已经作为SSD缓存的固态硬盘。\n\n踩坑反馈：第五项全中。 ![cry](https://club.fnnas.com/static/image/smiley/default/cry.gif)\n\n## 六、SSD缓存损坏处理\n\n出现缓存损坏时，请优先使用存储空间中的“尝试修复或删除缓存并尝试激活存储空间”尝试修复。\n\n读写模式的SSD缓存，请务必从界面上操作，切勿直接将SSD从设备中拔出，否则数据大概率会丢失且无法恢复。读写模式下SSD丢失等于部分数据丢失，导致硬盘缺失该部分数据，目前没有恢复方法，请谨慎操作。\n\n只读模式的SSD缓存如果无法使用“尝试修复或删除缓存并尝试激活存储空间”进行修复，可以尝试关闭NAS后移除SSD并重启设备，点击“删除缓存并尝试激活存储空间”。\n\n## 七、维护问答补充\n\n- 删除SSD缓存时若一直同步，最低显示0.01%也无法删除，不要写入数据，等待同步完成。\n- 误格SSD缓存导致存储空间无法激活时，原文未给出通用恢复步骤；此类情况应联系官方技术支持协助处理，不要自行拔盘或继续格式化。\n- 只读缓存与系统同盘、同步进度倒退，重装系统后无法修复存储空间的情况，原文建议联系官方技术支持。\n- 影音播放、下载电影和备份相册等以顺序读写为主的用途，使用M.2做只读缓存通常没必要，可留作存储空间。",
     "chunks": [
       {
-        "text": "## 一、Btrfs文件系统使用SSD缓存的优缺点分析\n\n### 优点\n1. **性能显著提升**：SSD的随机读写速度远高于机械硬盘（HDD），在数据库、文件服务器等高I/O并发场景中可有效降低延迟。通过LVM Cache或bcache等缓存机制，能显著减少对HDD的直接访问。\n2. **成本效益优化**：相比全固态存储方案，SSD+HDD混合架构能以较低成本兼顾大容量与高响应速度。\n3. **延长HDD寿命**：减少频繁修改小文件时对机械硬盘的写入次数，降低机械磨损。\n\n### 缺点\n1. **SSD寿命与写入压力**：SSD存在擦写寿命限制，作为写缓存时频繁写入会加速闪存颗粒磨损。\n2. **缓存命中率依赖策略**：缓存容量规划过小或算法不匹配会导致命中率低下，产生额外I/O开销。\n3. **数据一致性风险**：采用写回（Write-back）策略时，若遇异常断电或系统崩溃，未刷入HDD的数据可能丢失。\n4. **实现复杂度较高**：Btrfs自身原生机制受限，通常依赖底层第三方工具（如bcache、LVM Cache）实现，增加了运维复杂度。\n5. **硬件成本权衡**：选用高耐用度、带独立DRAM缓存的高性能SSD成本较高。\n\n## 二、SSD缓存适用场景判定\n\n### 推荐开启场景\n- **高频随机读写与小文件交互**：运行虚拟机、数据库、多人协同办公文件服务器等业务。"
+        "text": "## 一、Btrfs 使用 SSD 缓存的优缺点\n\n### 优点\n- **性能显著提升**：SSD随机读写速度远高于HDD，作为缓存可加速频繁访问数据的响应，尤其在数据库、文件服务器等高I/O场景中效果明显。\n- **降低HDD直接访问**：通过缓存策略（如LVM Cache或bcache）可减少对HDD的直接访问，降低延迟并提高并发处理能力。\n- **成本效益优化**：相比全盘使用SSD，仅用SSD作为缓存能以较低成本实现性能提升，适合预算有限但需兼顾容量与速度的场景。\n- **延长HDD寿命**：缓存机制可减少HDD写入次数，尤其是频繁修改小文件的场景，从而降低HDD机械磨损。\n\n### 缺点\n- **SSD寿命与写入压力**：SSD擦写次数有限，作为缓存时频繁写入可能加速闪存磨损，需结合动态平衡技术或高耐用性SSD缓解。\n- **缓存命中率依赖策略**：缓存容量不足或算法不匹配时，命中率低会增加额外I/O开销，反而影响性能。\n- **数据一致性风险**：使用写回缓存（Write-back）时，系统崩溃或断电可能导致缓存中未刷新数据丢失，需依赖UPS或定期同步机制降低风险。\n- **实现复杂度较高**：Btrfs本身不直接支持SSD缓存，需依赖第三方工具（如bcache、LVM Cache）实现，增加配置和维护复杂度。\n- **成本与容量权衡**：高性能SSD（如带DRAM缓存"
       },
       {
-        "text": "成本较高。\n\n## 二、SSD缓存适用场景判定\n\n### 推荐开启场景\n- **高频随机读写与小文件交互**：运行虚拟机、数据库、多人协同办公文件服务器等业务。\n- **只读缓存加速**：媒体服务器等以读取为主的场景，单盘部署只读缓存即可加速且无数据丢失风险。\n- **元数据密集型操作**：涉及大量文件检索、索引建立、批量删除或定时备份任务，将元数据固化在SSD缓存中可大幅缩短耗时。\n\n### 建议谨慎或关闭场景\n- **高安全性要求的频繁写入场景**：无UPS电源保障时严禁开启写缓存。\n- **硬件条件受限**：使用低耐用性颗粒（如QLC）或仅能单盘配置读写缓存的环境。\n- **简单大文件顺序存储**：仅用于冷数据归档、影音视频存储与下载等场景，SSD缓存收益极低。\n\n## 三、配置与部署规范\n\n1. **缓存模式**：\n   - **只读缓存**：适合读密集型业务，无冗余要求，单盘即可运行。\n   - **读写缓存**：必须至少采用两块SSD组建RAID 1镜像，以确保单盘损坏时不丢失未回写数据。\n2. **容量与硬件规划**：\n   - 优先选择高耐用性等级（如企业级TLC/MLC）固态硬盘。\n   - 切勿将整盘空间全部划为缓存，**必须预留20%以上的空闲空间**，避免硬盘写满导致性能劣化与加速磨损。\n   - 元数据缓存容量建议**不小于100GB**，避免溢出导致功能"
+        "text": "接支持SSD缓存，需依赖第三方工具（如bcache、LVM Cache）实现，增加配置和维护复杂度。\n- **成本与容量权衡**：高性能SSD（如带DRAM缓存型号）价格较高，可能抵消部分成本优势。\n\n## 二、是否该开启 SSD 缓存\n\n### 推荐开启的场景\n- 需要加速随机读写性能：频繁访问小文件或随机读写的场景（如数据库、虚拟机、多人协作文件服务器），SSD缓存可显著降低延迟并提升I/O吞吐量。\n- 只读缓存适合以读取为主的应用（如媒体服务器），可减少HDD机械磨损。\n- 混合存储架构优化成本：同时使用SSD和HDD的NAS或服务器中，SSD缓存能以较低成本平衡容量与速度。\n- 元数据密集型操作：大量文件索引、批量删除或备份（如Hyper Backup）时，将Btrfs元数据固定到SSD缓存可缩短操作时间。\n\n### 建议谨慎或关闭的场景\n- 频繁写入且数据安全性要求高：读写缓存会因频繁写入加速闪存磨损，且断电或系统崩溃时可能导致未同步数据丢失。\n- 若使用机械硬盘为主存储且无UPS保护，建议关闭写缓存。\n- SSD硬件条件不足：低耐用性SSD（如QLC颗粒）或单盘配置的读写缓存，可能因寿命问题导致性能下降甚至故障。\n- 缓存容量不足时，命中率低会引发额外I/O开销，反而拖累性能。\n- 简单存储需求：仅需大容量顺序读写（如冷数据备份、视频归档），SSD缓存性能提升有限，无需"
       },
       {
-        "text": "全部划为缓存，**必须预留20%以上的空闲空间**，避免硬盘写满导致性能劣化与加速磨损。\n   - 元数据缓存容量建议**不小于100GB**，避免溢出导致功能失效。\n3. **安全防护**：\n   - 启用Btrfs快照与数据校验功能，配合定期同步策略。\n   - 读写缓存必须接入UPS不间断电源联动关机保护。\n\n## 四、拆卸维护与禁止操作\n\n### 标准拆除流程\n任何涉及绑定了SSD缓存的存储空间操作，**必须首先在系统控制面板中解绑并移除SSD缓存**。确认缓存完全剥离并同步完成后，方可关机或拔出SSD。\n\n### 严禁操作清单\n1. 严禁热插拔绑定了SSD缓存的机械硬盘或存储空间硬盘。\n2. 严禁在运行中热插拔或关机直接拔出正在工作的SSD缓存盘。\n3. 严禁在未移除SSD缓存的情况下直接重装操作系统。\n4. 严禁在外部直接格式化已作为系统缓存使用的SSD。\n\n![cry](https://club.fnnas.com/static/image/smiley/default/cry.gif)\n\n## 五、缓存故障应急修复步骤\n\n1. **读写缓存损坏**：\n   - **切勿直接物理拔除SSD**。读写模式下直接拔盘等于直接丢失部分未同步数据，会导致存储卷受损且极难恢复。\n   - 必须通过fnOS界面，在存储空间管理中选择**尝试修复或删除缓存并尝试激活存储空间**。"
+        "text": "- 缓存容量不足时，命中率低会引发额外I/O开销，反而拖累性能。\n- 简单存储需求：仅需大容量顺序读写（如冷数据备份、视频归档），SSD缓存性能提升有限，无需开启。\n\n## 三、配置建议\n\n### 模式选择\n- **只读缓存**：适合读取密集型场景，无需数据冗余，单盘即可部署。\n- **读写缓存**：需至少两块SSD组成RAID 1，确保容错能力，适合写入较多但对延迟敏感的场景。\n\n### 硬件与容量规划\n- 优先选择高耐用性SSD（如企业级TLC/MLC），并预留20%以上冗余空间以延长寿命。\n- 元数据缓存需较大容量，建议≥100GB，避免因容量不足导致功能失效。\n- 缓存容量越大越好，但应预留20%以上空间做缓冲；硬盘写满会影响速度和寿命。\n\n### 数据保护措施\n- 启用Btrfs数据校验与快照功能，配合定期同步策略，降低缓存数据丢失风险。\n- 对关键业务系统，建议搭配UPS电源保障缓存数据安全。\n\n## 四、拆除SSD缓存与拔掉SSD硬盘的注意事项\n\n任何对于绑定了SSD缓存的存储空间的操作，建议首先移除SSD缓存。如果要拔掉SSD缓存硬盘，一定要先在所有绑定了该硬盘缓存的存储空间中移除SSD缓存。\n\n## 五、强烈不建议的操作\n\n1. 直接热插拔有SSD缓存的存储空间硬盘。\n2. 直接热插拔或者关机拔掉已经作为SSD缓存的固态硬盘。\n3. 未移除SSD缓存就重装飞牛系"
       },
       {
-        "text": "盘等于直接丢失部分未同步数据，会导致存储卷受损且极难恢复。\n   - 必须通过fnOS界面，在存储空间管理中选择**尝试修复或删除缓存并尝试激活存储空间**。\n   - 若系统正在同步数据（即使显示低百分比或进度缓慢），请勿写入新数据，耐心等待其回写同步完成。\n2. **只读缓存损坏**：\n   - 优先通过界面执行“尝试修复或删除缓存并尝试激活存储空间”。\n   - 若界面无法修复，可正常关闭NAS电源，物理移除该SSD缓存盘，重新开机后进入系统点击**删除缓存并尝试激活存储空间**。"
+        "text": "强烈不建议的操作\n\n1. 直接热插拔有SSD缓存的存储空间硬盘。\n2. 直接热插拔或者关机拔掉已经作为SSD缓存的固态硬盘。\n3. 未移除SSD缓存就重装飞牛系统。\n4. 直接格式化已经作为SSD缓存的固态硬盘。\n\n踩坑反馈：第五项全中。 ![cry](https://club.fnnas.com/static/image/smiley/default/cry.gif)\n\n## 六、SSD缓存损坏处理\n\n出现缓存损坏时，请优先使用存储空间中的“尝试修复或删除缓存并尝试激活存储空间”尝试修复。\n\n读写模式的SSD缓存，请务必从界面上操作，切勿直接将SSD从设备中拔出，否则数据大概率会丢失且无法恢复。读写模式下SSD丢失等于部分数据丢失，导致硬盘缺失该部分数据，目前没有恢复方法，请谨慎操作。\n\n只读模式的SSD缓存如果无法使用“尝试修复或删除缓存并尝试激活存储空间”进行修复，可以尝试关闭NAS后移除SSD并重启设备，点击“删除缓存并尝试激活存储空间”。\n\n## 七、维护问答补充\n\n- 删除SSD缓存时若一直同步，最低显示0.01%也无法删除，不要写入数据，等待同步完成。\n- 误格SSD缓存导致存储空间无法激活时，原文未给出通用恢复步骤；此类情况应联系官方技术支持协助处理，不要自行拔盘或继续格式化。\n- 只读缓存与系统同盘、同步进度倒退，重装系统后无法修复存储空间的情况，原文建议联系官方"
+      },
+      {
+        "text": "复步骤；此类情况应联系官方技术支持协助处理，不要自行拔盘或继续格式化。\n- 只读缓存与系统同盘、同步进度倒退，重装系统后无法修复存储空间的情况，原文建议联系官方技术支持。\n- 影音播放、下载电影和备份相册等以顺序读写为主的用途，使用M.2做只读缓存通常没必要，可留作存储空间。"
       }
     ],
     "content_version": 2,
     "source_hash": "4af83fca1d786fa8aee1368daf6c922e7c24c3493bc9f6c9cd4b6ad686ddb2bb",
     "created_at": "2026-12-25T03:40:32+08:00",
-    "updated_at": "2026-12-25T18:56:42+08:00"
+    "updated_at": "2026-12-26T13:58:54+08:00"
   },
   {
     "id": "9d628dd7a690",
     "url": "https://club.fnnas.com/forum.php?mod=viewthread\u0026tid=15700",
     "source_type": "url",
     "category": "问题处理",
-    "title": "Windows拆机硬盘挂载飞牛OS只读的解决方法",
-    "summary": "本文针对从Windows系统拆下的NTFS硬盘接入飞牛私有云（fnOS）后挂载为只读的问题，提供了系统级排查与修复方案。核心原因在于Windows快速启动导致文件系统未完全释放。文中给出了在Windows端禁用快速启动，以及在Linux/fnOS终端使用umount与ntfsfix命令修复只读属性的详细步骤，并补充了挂载点被进程占用时的处理技巧。",
+    "title": "飞牛OS挂载Windows硬盘只读修复",
+    "summary": "从 Windows 拆下的硬盘接到飞牛 fnOS 后挂载为只读，通常与 Windows 快速启动未彻底关机有关。可在 Windows 禁用快速启动后彻底关机，或在 Linux 下用 lsblk 确认分区，先 umount 再 ntfsfix 修复；若提示占用则用 lsof/kill 结束进程，文件系统损坏需回 Windows 运行 chkdsk。",
     "tags": [
       "飞牛OS",
-      "硬盘挂载",
-      "NTFS只读",
-      "ntfsfix",
-      "Linux运维"
+      "NTFS",
+      "只读修复",
+      "Linux"
     ],
     "key_points": [
-      "在Windows中通过电源选项关闭‘启用快速启动’，彻底关机后再接入Linux可从源头避免只读保护。",
-      "在fnOS中通过终端获取root权限（sudo -i），利用lsblk定位硬盘分区及对应路径。",
-      "修复前必须先执行umount卸载分区，再运行ntfsfix命令清除NTFS日志与写保护状态。",
-      "若卸载提示target is busy，需通过lsof定位占用进程PID并使用kill终止后，再重试卸载与修复。",
-      "修复后若未自动重新挂载，重启系统通常即可恢复正常读写挂载。"
+      "原因：Windows 快速启动使硬盘未完全关闭，Linux 挂载时出现写保护/只读。",
+      "Windows 解决：控制面板 \u003e 电源选项 \u003e 选择电源按钮的功能 \u003e 更改当前不可用的设置，取消勾选“启用快速启动”，彻底关机后再启动 Linux。",
+      "Linux 解决：ssh 后 sudo -i，lsblk 查分区，先 umount /dev/sdXN，再 ntfsfix /dev/sdXn；每个分区分别执行，路径按实际替换。",
+      "umount 报 target is busy 时，用 sudo lsof +D \"挂载路径\" 查占用进程，再 sudo kill PID 或 sudo kill -9 PID 后重试。",
+      "ntfsfix 报 NTFS signature is missing / Volume is corrupt 时，说明文件系统有问题，需去 Windows 下修复。",
+      "修复后若飞牛 OS 未显示挂载，先重启 fnOS 再检查；按帖子反馈 Linux 方法不影响硬盘数据。"
     ],
     "cards": [
       {
-        "id": "459c42ba",
-        "question": "为什么从Windows拆下来的硬盘挂载到飞牛OS会变成只读？",
-        "answer": "因为Windows默认启用了快速启动功能，关机时并未完全释放硬盘的文件系统锁定，Linux检测到保护标记后会强制以只读模式挂载以防数据损坏。"
+        "id": "ad875286",
+        "question": "为什么 Windows 拆下的硬盘接到飞牛上显示只读？",
+        "answer": "常见原因是 Windows 快速启动导致系统没有完全关闭，硬盘带有保护，Linux 挂载时就会显示为只读。"
       },
       {
-        "id": "ce498662",
-        "question": "在Linux下使用ntfsfix修复会损坏硬盘原有的数据吗？",
-        "answer": "不会。ntfsfix主要用于重置NTFS日志并标记一致性，属于常规修复操作，不会清空或影响分区内的已有文件数据。"
+        "id": "34f60fd8",
+        "question": "Windows 下怎么解决这个只读问题？",
+        "answer": "打开控制面板 \u003e 电源选项 \u003e 选择电源按钮的功能，点击“更改当前不可用的设置”，取消勾选“启用快速启动”，彻底关闭 Windows 后再启动 Linux。"
       },
       {
-        "id": "bc3566b4",
-        "question": "运行umount命令提示target is busy无法卸载怎么办？",
-        "answer": "先用`sudo lsof +D \"挂载路径\"`查找占用该目录的进程PID，使用`sudo kill PID`（或`kill -9`）终止进程后，再次执行umount卸载即可。"
+        "id": "099e2d6e",
+        "question": "Linux 下修复只读的命令是什么？",
+        "answer": "先 sudo -i，再用 lsblk 查看分区；然后执行 umount /dev/sdXN 卸载分区，再执行 ntfsfix /dev/sdXn 修复。多个分区就分别执行，路径要替换成实际查询到的分区路径。"
       },
       {
-        "id": "2f51b723",
-        "question": "执行ntfsfix提示NTFS signature is missing该如何解决？",
-        "answer": "这说明分区的NTFS引导或文件系统签名存在结构性损坏，Linux工具无法自动修复，需要重新接回Windows电脑运行chkdsk工具进行修复。"
+        "id": "dfe925b1",
+        "question": "umount 提示 target is busy 怎么办？",
+        "answer": "先用 sudo lsof +D \"挂载路径\" 查看占用进程，再用 sudo kill PID 尝试正常终止；若不响应，用 sudo kill -9 PID 强制结束，然后重新执行 umount。"
+      },
+      {
+        "id": "c4ad4f0c",
+        "question": "ntfsfix 报 NTFS signature is missing 或 Volume is corrupt 怎么办？",
+        "answer": "这说明文件系统有问题，需要到 Windows 下运行 chkdsk 修复文件系统后再试。"
+      },
+      {
+        "id": "a943f637",
+        "question": "Linux 方法会影响硬盘里的数据吗？",
+        "answer": "按帖子反馈不影响数据；但操作时应先用 lsblk 确认分区路径，避免误操作其他磁盘。"
+      },
+      {
+        "id": "98ca6162",
+        "question": "修复后飞牛里找不到盘符怎么办？",
+        "answer": "有用户用 WinPE 确认分区正常，重启 fnOS 后分区自动挂载，读写权限也恢复正常。"
+      },
+      {
+        "id": "5ffd3c8c",
+        "question": "外接硬盘能转成 NAS 的内部存储空间吗？",
+        "answer": "有用户使用 umount /dev/sdc5 与 wipefs -a /dev/sdc 将外接硬盘转换为 NAS 的“内部存储空间”；wipefs 会清除设备签名，操作前需确认数据与用途。"
       }
     ],
-    "text": "## 问题原因\n\nWindows系统在开启**快速启动**（Fast Startup）功能时，关机实质类似于休眠，未完全关闭并释放NTFS文件系统的写入日志与锁状态。当硬盘移至Linux（如飞牛私有云 fnOS）挂载时，系统为了保护数据一致性，会自动以**只读（Read-Only）**模式挂载。\n\n## 解决方法一：Windows 端彻底关闭快速启动\n\n若原Windows系统仍可使用，可在源头关闭该特性：\n1. 在Windows系统中打开 **控制面板 \u003e 电源选项 \u003e 选择电源按钮的功能**。\n2. 点击 **更改当前不可用的设置**。\n3. 取消勾选 **启用快速启动** 并保存修改。\n4. 彻底关机后，再将硬盘拆下接入飞牛OS。\n\n## 解决方法二：Linux / 飞牛OS 终端命令修复\n\n若Windows已格式化或无法接入，可通过SSH在终端修复NTFS分区保护状态：\n\n### 1. 获取管理员权限与定位磁盘\n```bash\nsudo -i\nlsblk\n```\n根据输出信息确认目标外挂硬盘及分区代号（例如 `/dev/sdc1`、`/dev/sdc2`）。\n\n### 2. 卸载分区并修复\n对需要修复的每个分区依次执行卸载与修复命令（将 `sdXN` 替换为实际查询到的分区编号）：\n```bash\numount /dev/sdXN\nntfsfix /dev/sdXN\n```\n修复完成后，重启飞牛OS系统，分区通常会自动重新挂载，读写权限恢复正常。\n\n## 常见异常与补充处理\n\n### 1. 卸载时提示 target is busy（设备被占用）\n若执行 `umount` 报错提示设备繁忙，说明有后台进程正在读写该挂载点：\n- 查看占用进程：\n  ```bash\n  sudo lsof +D \"/vol00/挂载目录路径\"\n  ```\n- 根据列出的进程ID（PID）终止进程：\n  ```bash\n  sudo kill \u003cPID\u003e       # 先尝试正常终止\n  sudo kill -9 \u003cPID\u003e    # 若无响应则强制杀掉\n  ```\n- 进程结束后，再次运行 `umount` 和 `ntfsfix`。\n\n### 2. 修复提示 NTFS signature is missing\n若运行 `ntfsfix` 报错并提示 `Volume is corrupt. You should run chkdsk`，说明文件系统底层结构受损严重，需将硬盘接回Windows系统，在命令提示符下使用系统自带的磁盘检查工具（`chkdsk`）进行修复。",
+    "text": "## 问题现象与原因\n从 Windows 拆下来的硬盘接到飞牛 fnOS 后挂载显示只读。常见原因是 Windows 采用快速启动，系统没有完全关闭，硬盘带有保护，Linux 挂载时就会变为只读。也有用户更换硬盘 SATA 接口后遇到写保护。\n\n另有一类现象：硬盘在 Windows 下显示正常，在飞牛 OS 上不移动/复制文件时正常，但从移动硬盘复制文件到 NAS 存储硬盘时显示只读：\n![搜狗截图20251129200310.png](https://club.fnnas.com/data/attachment/forum/202511/29/200242bs549x8ky94ux44f.png)\n\n## 方法一：Windows 下禁用快速启动\n1. 打开 控制面板 \u003e 电源选项 \u003e 选择电源按钮的功能。\n2. 点击 更改当前不可用的设置，取消勾选 启用快速启动。\n3. 彻底关闭 Windows 后再启动 Linux。\n\n## 方法二：Linux 下卸载并修复 NTFS 分区\n1. SSH 登录飞牛 OS，进入 root：\n```bash\nsudo -i\n```\n2. 查看磁盘和分区路径：\n```bash\nlsblk\n```\n示例中 sdc 为移动硬盘，sdc1、sdc2 为两个分区；USB 连接的外挂硬盘挂载路径一般为 /vol00 下。\n3. 先卸载分区，再修复。几个分区就修复几次，/dev/sdXN 要替换成实际查询到的路径：\n```bash\numount /dev/sdc1\nntfsfix /dev/sdc1\n```\n\n## 常见问题处理\n### umount 提示 target is busy\n如果出现占用情况：\n```text\numount: /vol00/ST1000LM024 HN-M101MBB: target is busy.\n```\n先查看哪个进程占用：\n```bash\nsudo lsof +D \"/vol00/ST1000LM024 HN-M101MBB\"\n```\n上面要替换成你的硬盘完整路径，一般情况下复制报错内容里的路径即可。然后结束占用进程：\n```bash\nsudo kill PID      # 先尝试正常终止\nsudo kill -9 PID   # 若不响应，再强制杀掉\n```\n再次运行 umount /dev/sdc1 卸载即可。\n\n### ntfsfix 报文件系统错误\n若出现以下提示：\n```text\nMounting volume... NTFS signature is missing.\nFAILED\nAttempting to correct errors... NTFS signature is missing.\nFAILED\nFailed to startup volume: Invalid argument\nNTFS signature is missing.\nTrying the alternate boot sector\nNTFS signature is missing.\nUnrecoverable error\nVolume is corrupt. You should run chkdsk\n```\n说明文件系统有问题，需要去 Windows 下修复文件系统。\n\n### 修复后未自动挂载\n有用户执行 umount 后 /vol00/RemovableDisk 字样消失，ntfsfix 无错误但飞牛 OS 找不到盘符，用 WinPE 查看分区正常，重启 fnOS 后分区自动挂上，读写正常。\n![cry](https://club.fnnas.com/static/image/smiley/default/cry.gif)\n\n## 其他反馈\n- Linux 方法不影响硬盘数据（按帖子版主回复）。\n- 有用户使用以下命令将外接硬盘转换为 NAS 的“内部存储空间”；wipefs 会清除设备签名，操作前需确认数据与用途：\n```bash\numount /dev/sdc5\nwipefs -a /dev/sdc\n```\n![victory](https://club.fnnas.com/static/image/smiley/default/victory.gif)",
     "chunks": [
       {
-        "text": "## 问题原因\n\nWindows系统在开启**快速启动**（Fast Startup）功能时，关机实质类似于休眠，未完全关闭并释放NTFS文件系统的写入日志与锁状态。当硬盘移至Linux（如飞牛私有云 fnOS）挂载时，系统为了保护数据一致性，会自动以**只读（Read-Only）**模式挂载。\n\n## 解决方法一：Windows 端彻底关闭快速启动\n\n若原Windows系统仍可使用，可在源头关闭该特性：\n1. 在Windows系统中打开 **控制面板 \u003e 电源选项 \u003e 选择电源按钮的功能**。\n2. 点击 **更改当前不可用的设置**。\n3. 取消勾选 **启用快速启动** 并保存修改。\n4. 彻底关机后，再将硬盘拆下接入飞牛OS。\n\n## 解决方法二：Linux / 飞牛OS 终端命令修复\n\n若Windows已格式化或无法接入，可通过SSH在终端修复NTFS分区保护状态：\n\n### 1. 获取管理员权限与定位磁盘\n```bash\nsudo -i\nlsblk\n```\n根据输出信息确认目标外挂硬盘及分区代号（例如 `/dev/sdc1`、`/dev/sdc2`）。\n\n### 2. 卸载分区并修复\n对需要修复的每个分区依次执行卸载与修复命令（将 `sdXN` 替换为实际查询到的分区编号）：\n```bash\numount /dev/sdXN\nntfsfix /dev/sdXN\n```"
+        "text": "## 问题现象与原因\n从 Windows 拆下来的硬盘接到飞牛 fnOS 后挂载显示只读。常见原因是 Windows 采用快速启动，系统没有完全关闭，硬盘带有保护，Linux 挂载时就会变为只读。也有用户更换硬盘 SATA 接口后遇到写保护。\n\n另有一类现象：硬盘在 Windows 下显示正常，在飞牛 OS 上不移动/复制文件时正常，但从移动硬盘复制文件到 NAS 存储硬盘时显示只读：\n![搜狗截图20251129200310.png](https://club.fnnas.com/data/attachment/forum/202511/29/200242bs549x8ky94ux44f.png)\n\n## 方法一：Windows 下禁用快速启动\n1. 打开 控制面板 \u003e 电源选项 \u003e 选择电源按钮的功能。\n2. 点击 更改当前不可用的设置，取消勾选 启用快速启动。\n3. 彻底关闭 Windows 后再启动 Linux。\n\n## 方法二：Linux 下卸载并修复 NTFS 分区\n1. SSH 登录飞牛 OS，进入 root：\n```bash\nsudo -i\n```\n2. 查看磁盘和分区路径：\n```bash\nlsblk\n```\n示例中 sdc 为移动硬盘，sdc1、sdc2 为两个分区；USB 连接的外挂硬盘挂载路径一般为 /vol00 下。\n3. 先卸载分区，再修复。几个分区就修"
       },
       {
-        "text": "卸载与修复命令（将 `sdXN` 替换为实际查询到的分区编号）：\n```bash\numount /dev/sdXN\nntfsfix /dev/sdXN\n```\n修复完成后，重启飞牛OS系统，分区通常会自动重新挂载，读写权限恢复正常。\n\n## 常见异常与补充处理\n\n### 1. 卸载时提示 target is busy（设备被占用）\n若执行 `umount` 报错提示设备繁忙，说明有后台进程正在读写该挂载点：\n- 查看占用进程：\n  ```bash\n  sudo lsof +D \"/vol00/挂载目录路径\"\n  ```\n- 根据列出的进程ID（PID）终止进程：\n  ```bash\n  sudo kill \u003cPID\u003e       # 先尝试正常终止\n  sudo kill -9 \u003cPID\u003e    # 若无响应则强制杀掉\n  ```\n- 进程结束后，再次运行 `umount` 和 `ntfsfix`。\n\n### 2. 修复提示 NTFS signature is missing\n若运行 `ntfsfix` 报错并提示 `Volume is corrupt. You should run chkdsk`，说明文件系统底层结构受损严重，需将硬盘接回Windows系统，在命令提示符下使用系统自带的磁盘检查工具（`chkdsk`）进行修复。"
+        "text": "`\n示例中 sdc 为移动硬盘，sdc1、sdc2 为两个分区；USB 连接的外挂硬盘挂载路径一般为 /vol00 下。\n3. 先卸载分区，再修复。几个分区就修复几次，/dev/sdXN 要替换成实际查询到的路径：\n```bash\numount /dev/sdc1\nntfsfix /dev/sdc1\n```\n\n## 常见问题处理\n### umount 提示 target is busy\n如果出现占用情况：\n```text\numount: /vol00/ST1000LM024 HN-M101MBB: target is busy.\n```\n先查看哪个进程占用：\n```bash\nsudo lsof +D \"/vol00/ST1000LM024 HN-M101MBB\"\n```\n上面要替换成你的硬盘完整路径，一般情况下复制报错内容里的路径即可。然后结束占用进程：\n```bash\nsudo kill PID      # 先尝试正常终止\nsudo kill -9 PID   # 若不响应，再强制杀掉\n```\n再次运行 umount /dev/sdc1 卸载即可。\n\n### ntfsfix 报文件系统错误\n若出现以下提示：\n```text\nMounting volume... NTFS signature is missing.\nFAILED\nAttempting to correct err"
+      },
+      {
+        "text": "t\nMounting volume... NTFS signature is missing.\nFAILED\nAttempting to correct errors... NTFS signature is missing.\nFAILED\nFailed to startup volume: Invalid argument\nNTFS signature is missing.\nTrying the alternate boot sector\nNTFS signature is missing.\nUnrecoverable error\nVolume is corrupt. You should run chkdsk\n```\n说明文件系统有问题，需要去 Windows 下修复文件系统。\n\n### 修复后未自动挂载\n有用户执行 umount 后 /vol00/RemovableDisk 字样消失，ntfsfix 无错误但飞牛 OS 找不到盘符，用 WinPE 查看分区正常，重启 fnOS 后分区自动挂上，读写正常。\n![cry](https://club.fnnas.com/static/image/smiley/default/cry.gif)\n\n## 其他反馈\n- Linux 方法不影响硬盘数据（按帖子版主回复）。\n- 有用户使用以下命令将外接硬盘转换为 NAS 的“内部存储空间”"
+      },
+      {
+        "text": "/cry.gif)\n\n## 其他反馈\n- Linux 方法不影响硬盘数据（按帖子版主回复）。\n- 有用户使用以下命令将外接硬盘转换为 NAS 的“内部存储空间”；wipefs 会清除设备签名，操作前需确认数据与用途：\n```bash\numount /dev/sdc5\nwipefs -a /dev/sdc\n```\n![victory](https://club.fnnas.com/static/image/smiley/default/victory.gif)"
       }
     ],
     "content_version": 2,
     "source_hash": "cdf49d4221a2ef94ec9f314101758f36c5cf1d5f15b09497117b4f2bdb2e8fe6",
     "created_at": "2026-12-25T03:40:48+08:00",
-    "updated_at": "2026-12-25T18:56:03+08:00"
+    "updated_at": "2026-12-26T13:59:32+08:00"
   },
   {
     "id": "a16cbd1f931d",
@@ -6368,80 +6442,273 @@
     "url": "https://club.fnnas.com/forum.php?mod=viewthread\u0026tid=18265",
     "source_type": "url",
     "category": "新手入门",
-    "title": "飞牛私有云 fnOS Docker 基础使用与配置指南",
-    "summary": "本文介绍了飞牛私有云（fnOS）中 Docker 的核心概念与界面功能，涵盖概览监控、容器设置（端口映射、存储持久化、特权模式、网络模式）以及重点推荐的 Docker Compose 新建与路径映射规范，帮助用户快速避坑并掌握容器化部署。",
+    "title": "飞牛私有云 Docker 使用科普",
+    "summary": "本文介绍飞牛私有云 FNOS 中 Docker 的基本概念与界面使用：认识概览页、容器页、Compose 页、本地镜像页、镜像仓库页和网络页；说明容器端口映射、存储位置、环境变量、功能权限、网络模式等设置；并给出 Compose 文件结构、绝对/相对路径写法、示例及常见问题。重点提醒容器内部端口不要改、存储映射防止数据丢失、特权模式非必要不开。",
     "tags": [
-      "飞牛NAS",
+      "飞牛私有云",
       "Docker",
-      "Docker-Compose",
-      "容器配置"
+      "Compose",
+      "容器部署",
+      "端口映射"
     ],
     "key_points": [
-      "端口映射时切勿随意修改后方的容器内部端口，仅需自定义前面的宿主机端口避免冲突。",
-      "容器配置与数据必须挂载到宿主机目录进行持久化，否则容器重启后数据将被清空。",
-      "非必要不要开启高权限执行（特权模式），防止容器程序影响宿主机内核导致系统死机。",
-      "Docker Compose 中冒号左侧为宿主机路径（支持相对路径 ./ 与系统绝对路径），右侧为容器内路径不可修改。",
-      "优先采用 Docker Compose 部署容器，相比单次图形化安装更便于后期参数修改与容器迁移。"
+      "概览页可开关 Docker、设置存储位置；已部署容器后更改存储位置不会迁移现有容器镜像和容器。",
+      "端口映射中前面是宿主机端口可改，后面是容器内部端口一般不要改，避免前后改成一样导致容器无法访问。",
+      "存储位置映射用于数据持久化；不做存储路径映射时，容器配置和运行数据只存在容器中，重启会被清空。",
+      "Compose 路径冒号前是宿主路径可改，冒号后是容器内路径一般不改；./ 表示相对 compose 配置文件所在目录。",
+      "特权模式非必要不要开；host 网络模式需避免容器端口与宿主机服务端口冲突。",
+      "Compose 比直接界面创建更利于修改参数和迁移；只有 Docker 命令时可用 DeepSeek、豆包等 AI 工具转换成 compose。"
     ],
     "cards": [
       {
-        "id": "e6bd6669",
-        "question": "飞牛Docker更换存储位置后已有的容器去哪了？",
-        "answer": "更换存储位置后，已存在的镜像和容器不会自动迁移到新位置，系统会呈现无容器运行的状态。"
+        "id": "028eae75",
+        "question": "飞牛 Docker 概览页的存储位置能随便改吗？",
+        "answer": "可以点击铅笔图标更换，但已经部署容器后再更改，已有容器镜像和容器不会被迁移到目标位置，会变成没有容器运行的状态。"
       },
       {
-        "id": "d232988e",
-        "question": "配置容器端口映射时经常访问失败是什么原因？",
-        "answer": "常见原因是误修改了冒号后面的容器内部端口，通常只需修改冒号前面的宿主机端口以避免端口冲突，容器内部端口应保持默认。"
+        "id": "ff06933d",
+        "question": "容器端口映射前后两个端口怎么填？",
+        "answer": "前面是宿主机端口，可以改，只要不与宿主机其他应用端口冲突；后面是容器内部端口，一般不要改，修改后可能导致容器不能访问。"
       },
       {
-        "id": "80ffa9b2",
-        "question": "容器里的数据和配置文件重启后丢失怎么办？",
-        "answer": "需要在容器存储位置中将容器内部路径映射到宿主机的真实目录以实现数据持久化，否则数据只会暂存在容器内。"
+        "id": "03075da5",
+        "question": "为什么容器重启后配置和数据丢了？",
+        "answer": "因为没有做存储位置映射。容器配置和运行数据只存在容器中，容器重启会被清空，需要把容器内路径映射到宿主机指定目录。"
       },
       {
-        "id": "3cc3145b",
-        "question": "什么是容器的特权模式，日常使用建议开启吗？",
-        "answer": "特权模式即使用高权限执行容器；非特殊权限要求不建议开启，过高权限容易干扰宿主机内核甚至导致死机。"
+        "id": "fb322443",
+        "question": "特权模式要不要开？",
+        "answer": "非必要不要开。特权模式权限过高，容器内运行的程序可能影响宿主机运行，容易污染系统内核造成死机。"
       },
       {
-        "id": "7a2b4c78",
-        "question": "在飞牛 Compose 中绝对路径和相对路径有什么区别？",
-        "answer": "绝对路径是NAS文件管理中可复制的系统真实路径；相对路径如 ./conf 则表示相对于当前 compose 配置文件所在目录的子路径。"
+        "id": "09cd826f",
+        "question": "Compose 里的 ./conf 是什么路径？",
+        "answer": "./conf 是相对路径，相对于 compose 配置文件所在目录；绝对路径可在文件管理里右键目标文件或文件夹，点击详细信息后复制原始路径。"
       },
       {
-        "id": "5b27609e",
-        "question": "只有 docker run 命令行教程如何快速转为 Compose 部署？",
-        "answer": "可以直接使用 DeepSeek 或豆包等 AI 工具，将获取到的 docker run 运行命令转换为标准 docker-compose 代码后粘贴使用。"
+        "id": "d8a2257e",
+        "question": "只有 Docker 命令没有 compose 怎么办？",
+        "answer": "可以把命令交给 DeepSeek 或豆包等 AI 工具，让工具把命令转换成 compose。"
+      },
+      {
+        "id": "c50682f1",
+        "question": "镜像仓库直接安装和 Compose 部署有什么区别？",
+        "answer": "直接安装是一次性的，以后迁移或修改参数都要重新来过；Compose 是构建容器的配置文件，更直观易用，迁移容器更方便。"
+      },
+      {
+        "id": "7bf15675",
+        "question": "Docker 应用能外网访问吗？",
+        "answer": "外网都可以用，IPv4 端口要映射出去。"
       }
     ],
-    "text": "## 一、Docker 核心概念\n\nDocker 是一种容器化技术，将应用及其依赖打包成轻量级容器，实现跨平台快速部署。飞牛私有云（fnOS）原生支持 Docker 技术，用户可直接通过系统界面管理容器，无需在宿主机单独部署专用的运行环境。\n\n## 二、飞牛 Docker 界面与核心配置\n\n### 1. 概览页\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/134718krnvo5ntb5n3dtvi.png)\n\n- **监控与管理**：提供 Docker 容器运行状态监控、服务启闭控制。\n- **存储位置**：点击存储位置后的铅笔图标可修改路径。\n- **注意**：更改存储位置不会将已存在的容器镜像和容器迁移到新路径，更改后原容器将不会在该路径下显示和运行。\n\n### 2. 容器页与容器设置\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/154600zvvnpg08pqx8i3pn.png)\n\n点击容器标签可进入详情页进行控制：\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/140321l5el7x5jzj6ulm5e.png)\n\n常用操作按钮包括：1. 运行与关闭 2. 重启 3. 容器终端 4. 运行日志。\n\n在修改容器参数前，若容器处于运行状态，必须**先停止容器运行**：\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/140810uwczvxzp2px8o8ss.png)\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/140938yyqmr1zqm1h9x1ax.png)\n\n#### (1) 端口设置（Bridge 模式）\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/141237zw47s1pgz784q44p.png)\n\n- **宿主机端口**（前面）：容器内部端口映射到宿主机上的端口，可以任意修改，只要不与宿主机其他服务冲突。\n- **容器内部端口**（后面）：**切勿修改**。修改容易导致容器服务不可访问。\n- **注意**：Host 网络模式下容器与宿主机共用网络，无需且无法进行端口映射。\n\n#### (2) 存储位置映射（数据持久化）\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/142215qddkypyjxkyyokk9.png)\n\n- 若不做路径映射，配置文件与运行数据仅保存在容器内部，容器重启或重建后数据会被清空。\n- 第一条配置通常将容器内部的配置文件映射至宿主机指定目录。\n- 第二条配置通常将宿主机已有数据目录挂载给容器读取或写入。\n\n#### (3) 环境变量与权限\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/143119o4xjdlllil6bj48j.png)\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/143344sjujpjj6c5juuvr5.png)\n\n- **环境变量**：用于指定容器特定运行参数，一般镜像已有默认值，可根据开发者文档添加或修改。\n- **功能权限（特权模式）**：红框中的“使用高权限执行容器”非必要请勿开启，过高权限容易污染系统内核导致死机。\n\n#### (4) 网络模式与命令\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/143732v0xmm3mokvk7gcbo.png)\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/144532rqfd9jggn0k1fdh0.png)\n\n- `none`：无网络。\n- `host`：使用主机网络，容器与主机共用端口，若端口冲突需调整应用端口。\n- `bridge`：桥接模式，容器通过虚拟网桥连接宿主机并进行端口转发。\n- 命令设置按需配置，通常保持默认即可。\n\n## 三、使用 Docker Compose 部署应用\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/144652xruzwxzuguhq0fzf.png)\n\n推荐优先采用 Compose 方式部署，参数可视化、易管理且便于后期迁移。\n\n### 1. 新增项目流程\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/145619st14setra1t1yqda.png)\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/145740zouyyuaopuawaypt.png)\n\n1. 点击“新增项目”，可直接上传已有的 `docker-compose.yml` 或选择在线创建。\n2. 在代码编辑框内粘贴编写好的 YAML 代码，修改必要参数后保存启动。\n\n### 2. Compose 路径映射规则\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/151841ou0xmktrytzfmsyt.png)\n\n- **映射语法**：`宿主机路径:容器内部路径`（如 `./conf:/app/conf`）。冒号左侧可改，冒号右侧不可改。\n- **绝对路径**：飞牛系统中的真实绝对路径，可在文件管理中右键点击目标文件夹查看详细信息并点击“复制原始路径”获取。\n- **相对路径**：相对于当前 Compose 配置文件所在目录。例如配置文件位于 `/vol1/1000/docker/xiaomusic`，则 `./conf` 会映射至 `/vol1/1000/docker/xiaomusic/conf`。\n- **命令转换技巧**：若教程仅提供命令行 `docker run` 参数，可使用大语言模型将其转换为标准 `docker-compose` 格式。\n\n## 四、本地镜像与镜像仓库\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/153037tojv99vojsrysjjv.png)\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/153221yq22jxuxvitq2ji4.png)\n\n- **本地镜像页**：查看、更新及删除已拉取到本地的镜像。\n- **镜像仓库页**：手动检索公网镜像；点击“仓库设置”可配置自定义加速镜像源以解决拉取超时或连接受限问题。",
+    "text": "## 一、Docker 是什么\n\nDocker 是一种容器化技术，允许开发者将应用及其依赖打包成轻量级容器，实现跨平台快速部署。飞牛私有云 FNOS 原生支持 Docker 技术，用户可通过 FNOS 轻松管理容器化应用，实现高效资源利用与隔离。简单说，理论上所有 Linux 应用程序都可以打包成 Docker 容器来运行，用户不用部署专用运行环境，简单部署即可运行。\n\n## 二、飞牛 Docker 界面\n\n### 1. 概览页\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/134718krnvo5ntb5n3dtvi.png)\n\n概览页主要用于监控 Docker 容器运行状态、设置 Docker 存储位置，以及开启和关闭 Docker 服务。图中红色框是存储位置，点击后面的铅笔图标可更换存储位置。\n\n注意：如果已经部署了容器，更改存储位置后，已存在的容器镜像和容器不会被迁移到目标位置，所以会呈现没有容器运行的状态。\n\n### 2. 容器页\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/154600zvvnpg08pqx8i3pn.png)\n\n容器页主要显示所有已建立容器的状态数据，可以通过点击容器标签进入容器详情页。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/140321l5el7x5jzj6ulm5e.png)\n\n图中序号按钮功能：1. 容器运行与关闭按钮；2. 容器重启按钮；3. 容器终端按钮；4. 容器运行日志按钮。容器终端需要一些命令，科普教程不详细展开，了解即可。\n\n容器设置标签功能：\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/140810uwczvxzp2px8o8ss.png)\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/140938yyqmr1zqm1h9x1ax.png)\n\n基本设置主要设置容器使用的资源限制，最下面是开机自启开关。容器正在运行时这里是灰色不可选状态，修改前要先停止容器运行。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/141237zw47s1pgz784q44p.png)\n\n端口设置主要是容器端口映射。这里讲的是 bridge 网络状态，也就是桥接，容器和宿主机通过网桥连接；host 状态下不需要做端口映射。\n\n前面的端口是宿主机端口，即容器内部端口映射到宿主机上所用到的端口。这个端口可以随意改动，只要不与宿主机上其他应用端口冲突即可。\n\n后面的是容器内部端口，一般不需要改；如果修改了，可能造成容器不能访问。很多小伙伴做端口映射或修改时经常遇到这个问题，例如习惯性把前后端口改成一样，导致容器内部端口无法访问。记住一点：后面的容器内部端口不要改。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/142215qddkypyjxkyyokk9.png)\n\n存储位置主要是把容器内路径映射到宿主机，达到数据持久化。通俗说，就是把容器内部的配置文件和运行数据写到宿主机指定目录，或者让容器能够读写宿主机提供的数据。如果不做存储路径映射，容器配置和运行数据只能存在容器中，容器重启后数据会被清空。图中容器映射配置第一条是把容器运行的配置文件映射到宿主机指定目录，第二条是把宿主机指定数据目录映射给容器，以达到容器调用外部数据的目的。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/143119o4xjdlllil6bj48j.png)\n\n环境变量主要是一些容器运行需要的变量。一般容器镜像内已经定义好，基本不需要修改；如果需要指定某些运行变量，也可以自己添加修改，格式一般容器开发者会有相关说明。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/143344sjujpjj6c5juuvr5.png)\n\n功能主要是容器要用到的一些宿主机功能，一般容器镜像会默认指定，一般不需要修改。如果一些容器要求特殊权限，可以选择图中红框中的“使用高权限执行容器”，术语叫特权模式。特权模式非必要不要选择，因为容器使用的权限过高，容器内运行的程序会影响宿主机运行，容易污染系统内核造成死机。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/143732v0xmm3mokvk7gcbo.png)\n\n网络主要指定容器运行时使用的网络模式。none 是无网络；host 是使用主机网络，即容器和主机共用网络，这里要注意容器端口不能和主机运行的服务端口冲突，如果冲突就要修改端口。有的容器可以修改内部端口，有的不能，那就要看宿主机内部对应端口的应用能不能更改端口。bridge-nas 是自建网络，和后面的 bridge 基本上功能一致，就是容器通过网桥连接宿主机，前面端口部分已经讲过。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/144532rqfd9jggn0k1fdh0.png)\n\n命令是容器启动时要执行的命令，可以添加到这里，一般也不需要设置。\n\n### 3. Compose 页\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/144652xruzwxzuguhq0fzf.png)\n\nCompose 页主要管理容器的创建与运行参数。平常部署容器大多通过这里，相对于命令行方式，用 Compose 更直观、更易用，不用每次 SSH 下执行，并且迁移容器更方便。\n\n新增项目：\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/145619st14setra1t1yqda.png)\n\n上传 docker-compose.yml：在已经拥有编辑好的配置文件时上传即可。这里用创建 docker-compose.yml 的方式讲解过程和参数说明。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/145740zouyyuaopuawaypt.png)\n\n来到这个页面，下面代码框应该是空白的。可以把网上找到的教程里的 compose 代码直接粘贴到这里，然后修改好必要参数，点击确定即可。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/151841ou0xmktrytzfmsyt.png)\n\nCompose 文件结构中，图中绿色部分除了 xiaomusic: 这个字段都是固定部分，不能修改；蓝色部分是可修改部分。\n\n路径一般分为绝对路径和相对路径：\n\n- 绝对路径：飞牛系统中的真实路径或原始路径。可以在文件管理里右键点击想要获得绝对路径的文件或文件夹，点击详细信息，然后点击复制原始路径得到。\n- 相对路径：相对于配置文件所在路径的路径。例如 compose 配置文件存在 /vol1/1000/docker/xiaomusic 这个路径下，所以 ./conf 这个路径的绝对路径是 /vol1/1000/docker/xiaomusic/conf；所有需要在 /vol1/1000/docker/xiaomusic 下映射的路径都可以用 ./ 来代替。\n\nCompose 中路径格式为 ./conf:/app/conf：冒号前面是宿主路径，可以随意修改；冒号后面是容器内路径，一般不能修改。\n\n如果网上搜索的教程只有命令没有 compose，可以把得到的命令交给 DeepSeek 或豆包之类的 AI 工具，让工具把命令转换成 compose。\n\n示例：\n\n```yaml\nversion: '3.1'\nservices:\n  lx-music-sync-server:\n    restart: always\n    image: lyswhut/lx-music-sync-server:v2.1.2 #自定义镜像名和版本号\n    container_name: lx-music-sync-server\n    volumes:\n      - '/vol4/1000/docker/LX_music/data:/server/data' #挂载位置\n    ports:\n      - 9527:9527 #自定义端口号\n    environment:\n      SERVER_NAME: 'lx music Sync Server' #容器名称\n      TZ: 'Asia/Shanghai'\n      NODE_ENV: 'production'\n      LOG_PATH: '/server/data/logs'\n      BIND_IP: '0.0.0.0'\n      PORT: 9527\n      MAX_SNAPSHOT_NUM: 10\n      LX_USER_one: '123456789' #同步时的登录密码,多用户下行输入LX_USER_two: '123456789'\n      LIST_ADD_MUSIC_LOCATION_TYPE: 'bottom'\n```\n\n### 4. 本地镜像页\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/153037tojv99vojsrysjjv.png)\n\n本地镜像页是管理已经下载的镜像页面，可以添加、更新和删除镜像。\n\n### 5. 镜像仓库页\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/153221yq22jxuxvitq2ji4.png)\n\n这里是我们手动下载镜像的地方。搜索框用于搜索要找的镜像，仓库设置可以设置自定义的加速镜像仓库地址。\n\n### 6. 网络页\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/153648s90u91ufhu931wkj.png)\n\n这里管理现有网络。前面关于各种网络的区别已经说过，不再赘述。\n\n## 三、常见问题与注意事项\n\n- 直接在镜像仓库搜索安装和 Compose 部署的区别：直接安装是一次性的，以后迁移、修改参数等都要重新来过，特别是迁移；Compose 是构建容器的配置文件，迁移更方便。\n- 外网访问：Docker 应用外网都可以用，IPv4 端口要映射出去。\n- 权限说明：/var/run/docker.sock:/var/run/docker.sock:ro 用于获取宿主机的 Docker 管理权。飞牛中可以用 Compose 部署 Docker，或者用命令行部署 Docker；其他方式会提示没有权限。\n- 有用户反馈 bridge 网络下出现域名无法解析、DNS 等问题，改成 host 后可以访问；回复认为需要结合具体项目和日志排查，原文未给出统一结论。\n- 镜像拉取超时：原文有 registry-1.docker.io 连接超时案例，回复判断可能是镜像服务器问题，建议晚点再测试。",
     "chunks": [
       {
-        "text": "## 一、Docker 核心概念\n\nDocker 是一种容器化技术，将应用及其依赖打包成轻量级容器，实现跨平台快速部署。飞牛私有云（fnOS）原生支持 Docker 技术，用户可直接通过系统界面管理容器，无需在宿主机单独部署专用的运行环境。\n\n## 二、飞牛 Docker 界面与核心配置\n\n### 1. 概览页\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/134718krnvo5ntb5n3dtvi.png)\n\n- **监控与管理**：提供 Docker 容器运行状态监控、服务启闭控制。\n- **存储位置**：点击存储位置后的铅笔图标可修改路径。\n- **注意**：更改存储位置不会将已存在的容器镜像和容器迁移到新路径，更改后原容器将不会在该路径下显示和运行。\n\n### 2. 容器页与容器设置\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/154600zvvnpg08pqx8i3pn.png)\n\n点击容器标签可进入详情页进行控制：\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/140321l5el7x5jzj6"
+        "text": "## 一、Docker 是什么\n\nDocker 是一种容器化技术，允许开发者将应用及其依赖打包成轻量级容器，实现跨平台快速部署。飞牛私有云 FNOS 原生支持 Docker 技术，用户可通过 FNOS 轻松管理容器化应用，实现高效资源利用与隔离。简单说，理论上所有 Linux 应用程序都可以打包成 Docker 容器来运行，用户不用部署专用运行环境，简单部署即可运行。\n\n## 二、飞牛 Docker 界面\n\n### 1. 概览页\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/134718krnvo5ntb5n3dtvi.png)\n\n概览页主要用于监控 Docker 容器运行状态、设置 Docker 存储位置，以及开启和关闭 Docker 服务。图中红色框是存储位置，点击后面的铅笔图标可更换存储位置。\n\n注意：如果已经部署了容器，更改存储位置后，已存在的容器镜像和容器不会被迁移到目标位置，所以会呈现没有容器运行的状态。\n\n### 2. 容器页\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/154600zvvnpg08pqx8i3pn.png)\n\n容器页主要显示所有已建立容器的状态数据，可以通过点击容器标"
       },
       {
-        "text": "ge.png](https://club.fnnas.com/data/attachment/forum/202503/12/140321l5el7x5jzj6ulm5e.png)\n\n常用操作按钮包括：1. 运行与关闭 2. 重启 3. 容器终端 4. 运行日志。\n\n在修改容器参数前，若容器处于运行状态，必须**先停止容器运行**：\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/140810uwczvxzp2px8o8ss.png)\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/140938yyqmr1zqm1h9x1ax.png)\n\n#### (1) 端口设置（Bridge 模式）\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/141237zw47s1pgz784q44p.png)\n\n- **宿主机端口**（前面）：容器内部端口映射到宿主机上的端口，可以任意修改，只要不与宿主机其他服务冲突。\n- **容器内部端口**（后面）：**切勿修改**。修改容易导致容器服务不可访问。\n- **注意**：Host 网络模式"
+        "text": "hment/forum/202503/12/154600zvvnpg08pqx8i3pn.png)\n\n容器页主要显示所有已建立容器的状态数据，可以通过点击容器标签进入容器详情页。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/140321l5el7x5jzj6ulm5e.png)\n\n图中序号按钮功能：1. 容器运行与关闭按钮；2. 容器重启按钮；3. 容器终端按钮；4. 容器运行日志按钮。容器终端需要一些命令，科普教程不详细展开，了解即可。\n\n容器设置标签功能：\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/140810uwczvxzp2px8o8ss.png)\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/140938yyqmr1zqm1h9x1ax.png)\n\n基本设置主要设置容器使用的资源限制，最下面是开机自启开关。容器正在运行时这里是灰色不可选状态，修改前要先停止容器运行。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503"
       },
       {
-        "text": "任意修改，只要不与宿主机其他服务冲突。\n- **容器内部端口**（后面）：**切勿修改**。修改容易导致容器服务不可访问。\n- **注意**：Host 网络模式下容器与宿主机共用网络，无需且无法进行端口映射。\n\n#### (2) 存储位置映射（数据持久化）\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/142215qddkypyjxkyyokk9.png)\n\n- 若不做路径映射，配置文件与运行数据仅保存在容器内部，容器重启或重建后数据会被清空。\n- 第一条配置通常将容器内部的配置文件映射至宿主机指定目录。\n- 第二条配置通常将宿主机已有数据目录挂载给容器读取或写入。\n\n#### (3) 环境变量与权限\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/143119o4xjdlllil6bj48j.png)\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/143344sjujpjj6c5juuvr5.png)\n\n- **环境变量**：用于指定容器特定运行参数，一般镜像已有默认值，可根据开发者文档添加或修改。\n- **功能"
+        "text": "态，修改前要先停止容器运行。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/141237zw47s1pgz784q44p.png)\n\n端口设置主要是容器端口映射。这里讲的是 bridge 网络状态，也就是桥接，容器和宿主机通过网桥连接；host 状态下不需要做端口映射。\n\n前面的端口是宿主机端口，即容器内部端口映射到宿主机上所用到的端口。这个端口可以随意改动，只要不与宿主机上其他应用端口冲突即可。\n\n后面的是容器内部端口，一般不需要改；如果修改了，可能造成容器不能访问。很多小伙伴做端口映射或修改时经常遇到这个问题，例如习惯性把前后端口改成一样，导致容器内部端口无法访问。记住一点：后面的容器内部端口不要改。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/142215qddkypyjxkyyokk9.png)\n\n存储位置主要是把容器内路径映射到宿主机，达到数据持久化。通俗说，就是把容器内部的配置文件和运行数据写到宿主机指定目录，或者让容器能够读写宿主机提供的数据。如果不做存储路径映射，容器配置和运行数据只能存在容器中，容器重启后数据会被清空。图中容器映射配置第一条是把容器运行的配置文件映射到宿主机指定目录"
       },
       {
-        "text": "44sjujpjj6c5juuvr5.png)\n\n- **环境变量**：用于指定容器特定运行参数，一般镜像已有默认值，可根据开发者文档添加或修改。\n- **功能权限（特权模式）**：红框中的“使用高权限执行容器”非必要请勿开启，过高权限容易污染系统内核导致死机。\n\n#### (4) 网络模式与命令\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/143732v0xmm3mokvk7gcbo.png)\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/144532rqfd9jggn0k1fdh0.png)\n\n- `none`：无网络。\n- `host`：使用主机网络，容器与主机共用端口，若端口冲突需调整应用端口。\n- `bridge`：桥接模式，容器通过虚拟网桥连接宿主机并进行端口转发。\n- 命令设置按需配置，通常保持默认即可。\n\n## 三、使用 Docker Compose 部署应用\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/144652xruzwxzuguhq0fzf.png)\n\n推荐优先采用 Compose 方"
+        "text": "主机提供的数据。如果不做存储路径映射，容器配置和运行数据只能存在容器中，容器重启后数据会被清空。图中容器映射配置第一条是把容器运行的配置文件映射到宿主机指定目录，第二条是把宿主机指定数据目录映射给容器，以达到容器调用外部数据的目的。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/143119o4xjdlllil6bj48j.png)\n\n环境变量主要是一些容器运行需要的变量。一般容器镜像内已经定义好，基本不需要修改；如果需要指定某些运行变量，也可以自己添加修改，格式一般容器开发者会有相关说明。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/143344sjujpjj6c5juuvr5.png)\n\n功能主要是容器要用到的一些宿主机功能，一般容器镜像会默认指定，一般不需要修改。如果一些容器要求特殊权限，可以选择图中红框中的“使用高权限执行容器”，术语叫特权模式。特权模式非必要不要选择，因为容器使用的权限过高，容器内运行的程序会影响宿主机运行，容易污染系统内核造成死机。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/1"
       },
       {
-        "text": "om/data/attachment/forum/202503/12/144652xruzwxzuguhq0fzf.png)\n\n推荐优先采用 Compose 方式部署，参数可视化、易管理且便于后期迁移。\n\n### 1. 新增项目流程\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/145619st14setra1t1yqda.png)\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/145740zouyyuaopuawaypt.png)\n\n1. 点击“新增项目”，可直接上传已有的 `docker-compose.yml` 或选择在线创建。\n2. 在代码编辑框内粘贴编写好的 YAML 代码，修改必要参数后保存启动。\n\n### 2. Compose 路径映射规则\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/151841ou0xmktrytzfmsyt.png)\n\n- **映射语法**：`宿主机路径:容器内部路径`（如 `./conf:/app/conf`）。冒号左侧可改，冒号右侧不可改。\n- **绝对路径**：飞牛系统"
+        "text": "系统内核造成死机。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/143732v0xmm3mokvk7gcbo.png)\n\n网络主要指定容器运行时使用的网络模式。none 是无网络；host 是使用主机网络，即容器和主机共用网络，这里要注意容器端口不能和主机运行的服务端口冲突，如果冲突就要修改端口。有的容器可以修改内部端口，有的不能，那就要看宿主机内部对应端口的应用能不能更改端口。bridge-nas 是自建网络，和后面的 bridge 基本上功能一致，就是容器通过网桥连接宿主机，前面端口部分已经讲过。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/144532rqfd9jggn0k1fdh0.png)\n\n命令是容器启动时要执行的命令，可以添加到这里，一般也不需要设置。\n\n### 3. Compose 页\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/144652xruzwxzuguhq0fzf.png)\n\nCompose 页主要管理容器的创建与运行参数。平常部署容器大多通过这里，相对于命令行方式，用 Comp"
       },
       {
-        "text": "- **映射语法**：`宿主机路径:容器内部路径`（如 `./conf:/app/conf`）。冒号左侧可改，冒号右侧不可改。\n- **绝对路径**：飞牛系统中的真实绝对路径，可在文件管理中右键点击目标文件夹查看详细信息并点击“复制原始路径”获取。\n- **相对路径**：相对于当前 Compose 配置文件所在目录。例如配置文件位于 `/vol1/1000/docker/xiaomusic`，则 `./conf` 会映射至 `/vol1/1000/docker/xiaomusic/conf`。\n- **命令转换技巧**：若教程仅提供命令行 `docker run` 参数，可使用大语言模型将其转换为标准 `docker-compose` 格式。\n\n## 四、本地镜像与镜像仓库\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/153037tojv99vojsrysjjv.png)\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/153221yq22jxuxvitq2ji4.png)\n\n- **本地镜像页**：查看、更新及删除已拉取到本地的镜像。\n- **镜像仓库页**：手动检索公网镜像；点击“仓库设置”可配置"
+        "text": "44652xruzwxzuguhq0fzf.png)\n\nCompose 页主要管理容器的创建与运行参数。平常部署容器大多通过这里，相对于命令行方式，用 Compose 更直观、更易用，不用每次 SSH 下执行，并且迁移容器更方便。\n\n新增项目：\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/145619st14setra1t1yqda.png)\n\n上传 docker-compose.yml：在已经拥有编辑好的配置文件时上传即可。这里用创建 docker-compose.yml 的方式讲解过程和参数说明。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/145740zouyyuaopuawaypt.png)\n\n来到这个页面，下面代码框应该是空白的。可以把网上找到的教程里的 compose 代码直接粘贴到这里，然后修改好必要参数，点击确定即可。\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/151841ou0xmktrytzfmsyt.png)\n\nCompose 文件结构中，图中绿色部分除了 xiaomusic: 这"
       },
       {
-        "text": "uxvitq2ji4.png)\n\n- **本地镜像页**：查看、更新及删除已拉取到本地的镜像。\n- **镜像仓库页**：手动检索公网镜像；点击“仓库设置”可配置自定义加速镜像源以解决拉取超时或连接受限问题。"
+        "text": "forum/202503/12/151841ou0xmktrytzfmsyt.png)\n\nCompose 文件结构中，图中绿色部分除了 xiaomusic: 这个字段都是固定部分，不能修改；蓝色部分是可修改部分。\n\n路径一般分为绝对路径和相对路径：\n\n- 绝对路径：飞牛系统中的真实路径或原始路径。可以在文件管理里右键点击想要获得绝对路径的文件或文件夹，点击详细信息，然后点击复制原始路径得到。\n- 相对路径：相对于配置文件所在路径的路径。例如 compose 配置文件存在 /vol1/1000/docker/xiaomusic 这个路径下，所以 ./conf 这个路径的绝对路径是 /vol1/1000/docker/xiaomusic/conf；所有需要在 /vol1/1000/docker/xiaomusic 下映射的路径都可以用 ./ 来代替。\n\nCompose 中路径格式为 ./conf:/app/conf：冒号前面是宿主路径，可以随意修改；冒号后面是容器内路径，一般不能修改。\n\n如果网上搜索的教程只有命令没有 compose，可以把得到的命令交给 DeepSeek 或豆包之类的 AI 工具，让工具把命令转换成 compose。\n\n示例：\n\n```yaml\nversion: '3.1'\nservices:\n  lx-music-sync-server:\n    restart:"
+      },
+      {
+        "text": "ose。\n\n示例：\n\n```yaml\nversion: '3.1'\nservices:\n  lx-music-sync-server:\n    restart: always\n    image: lyswhut/lx-music-sync-server:v2.1.2 #自定义镜像名和版本号\n    container_name: lx-music-sync-server\n    volumes:\n      - '/vol4/1000/docker/LX_music/data:/server/data' #挂载位置\n    ports:\n      - 9527:9527 #自定义端口号\n    environment:\n      SERVER_NAME: 'lx music Sync Server' #容器名称\n      TZ: 'Asia/Shanghai'\n      NODE_ENV: 'production'\n      LOG_PATH: '/server/data/logs'\n      BIND_IP: '0.0.0.0'\n      PORT: 9527\n      MAX_SNAPSHOT_NUM: 10\n      LX_USER_one: '123456789' #同步时的登录密码,多用户下行输入LX_USER_two: '123456789'"
+      },
+      {
+        "text": "10\n      LX_USER_one: '123456789' #同步时的登录密码,多用户下行输入LX_USER_two: '123456789'\n      LIST_ADD_MUSIC_LOCATION_TYPE: 'bottom'\n```\n\n### 4. 本地镜像页\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/153037tojv99vojsrysjjv.png)\n\n本地镜像页是管理已经下载的镜像页面，可以添加、更新和删除镜像。\n\n### 5. 镜像仓库页\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/153221yq22jxuxvitq2ji4.png)\n\n这里是我们手动下载镜像的地方。搜索框用于搜索要找的镜像，仓库设置可以设置自定义的加速镜像仓库地址。\n\n### 6. 网络页\n\n![image.png](https://club.fnnas.com/data/attachment/forum/202503/12/153648s90u91ufhu931wkj.png)\n\n这里管理现有网络。前面关于各种网络的区别已经说过，不再赘述。\n\n## 三、常见问题与注意事项\n\n- 直接在镜像仓库搜"
+      },
+      {
+        "text": "90u91ufhu931wkj.png)\n\n这里管理现有网络。前面关于各种网络的区别已经说过，不再赘述。\n\n## 三、常见问题与注意事项\n\n- 直接在镜像仓库搜索安装和 Compose 部署的区别：直接安装是一次性的，以后迁移、修改参数等都要重新来过，特别是迁移；Compose 是构建容器的配置文件，迁移更方便。\n- 外网访问：Docker 应用外网都可以用，IPv4 端口要映射出去。\n- 权限说明：/var/run/docker.sock:/var/run/docker.sock:ro 用于获取宿主机的 Docker 管理权。飞牛中可以用 Compose 部署 Docker，或者用命令行部署 Docker；其他方式会提示没有权限。\n- 有用户反馈 bridge 网络下出现域名无法解析、DNS 等问题，改成 host 后可以访问；回复认为需要结合具体项目和日志排查，原文未给出统一结论。\n- 镜像拉取超时：原文有 registry-1.docker.io 连接超时案例，回复判断可能是镜像服务器问题，建议晚点再测试。"
       }
     ],
     "content_version": 2,
     "source_hash": "9b21a77f2df66d81c1064eeb74532408844446c71f2b65f7a7c69a1c92c8606a",
     "created_at": "2026-12-25T03:42:48+08:00",
-    "updated_at": "2026-12-25T18:55:22+08:00"
+    "updated_at": "2026-12-26T14:00:17+08:00"
+  },
+  {
+    "id": "860b077bf577",
+    "url": "https://club.fnnas.com/forum.php?mod=viewthread\u0026tid=73851\u0026extra=page%3D1",
+    "source_type": "url",
+    "category": "问题处理",
+    "title": "NVIDIA显卡无法识别的驱动设置说明",
+    "summary": "系统升级至 v1.2.0701 及后续版本后，部分 NVIDIA 显卡可能无法识别。解决顺序是先在硬件加速页面将 NVIDIA 驱动切换为 Open Driver，再安装或升级 NVIDIA CUDA Runtime；若已先升级 CUDA Runtime，则需切换驱动后重新安装，必要时重启，也可用命令行临时切换。",
+    "tags": [
+      "NVIDIA驱动",
+      "飞牛fnOS",
+      "CUDA Runtime",
+      "Open Driver",
+      "硬件加速"
+    ],
+    "key_points": [
+      "升级到 v1.2.0701 及后续版本后，若 NVIDIA 显卡无法识别，先在硬件加速页面把 NVIDIA 驱动切换为 Open Driver。",
+      "尚未升级 NVIDIA CUDA Runtime：切换 Open Driver 后，在应用中心安装或升级 NVIDIA CUDA Runtime；若仍异常则重启设备。",
+      "已经先升级 NVIDIA CUDA Runtime：切换 Open Driver 后，重新安装 NVIDIA CUDA Runtime；若仍异常则重启设备。",
+      "可通过终端执行临时切换命令，跳过重新安装应用步骤。",
+      "适用范围包括 GTX16、RTX20/30/40/50 系列，以及部分专业卡和数据中心卡。"
+    ],
+    "cards": [
+      {
+        "id": "6ca3712f",
+        "question": "系统升级到 v1.2.0701 后 NVIDIA 显卡无法识别怎么办？",
+        "answer": "先进入硬件加速页面，将 NVIDIA 驱动切换为 Open Driver，再安装或升级 NVIDIA CUDA Runtime。若相关功能仍有异常，重启设备后再试。"
+      },
+      {
+        "id": "628fa3e5",
+        "question": "尚未升级 NVIDIA CUDA Runtime 时应按什么顺序操作？",
+        "answer": "先在硬件加速页面切换为 Open Driver，然后打开应用中心安装或升级 NVIDIA CUDA Runtime。完成后即可正常使用，异常时重启设备。"
+      },
+      {
+        "id": "519cf68b",
+        "question": "已经先升级了 NVIDIA CUDA Runtime 怎么办？",
+        "answer": "先回到硬件加速页面，将 NVIDIA 驱动切换为 Open Driver，再重新安装 NVIDIA CUDA Runtime。如果仍无法正常使用，重启设备后再试。"
+      },
+      {
+        "id": "82ab4b78",
+        "question": "有没有不重新安装应用的临时处理方式？",
+        "answer": "可以在终端执行 sudo /var/apps/Nvidia-Driver-580/target/nvidia-runtime-switch open 命令，先跳过重新安装应用步骤。执行后需再次验证相关功能，异常时重启设备。"
+      },
+      {
+        "id": "43821362",
+        "question": "命令行临时处理方式适用于什么情况？",
+        "answer": "适用于未切换 Open Driver 就先升级 NVIDIA CUDA Runtime 的情况。执行命令后仍需验证功能，若异常可重启设备。"
+      },
+      {
+        "id": "5a185c6e",
+        "question": "哪些 NVIDIA 显卡受该问题影响？",
+        "answer": "系统升级到 v1.2.0701 及后续版本后，使用 GTX16、RTX20/30/40/50 系列，以及部分专业卡和数据中心卡的 NVIDIA 显卡可能出现无法识别的问题。"
+      }
+    ],
+    "text": "## 适用范围\n\n系统升级到 v1.2.0701 及后续版本后，使用 GTX16、RTX20/30/40/50 系列，以及部分专业卡和数据中心卡的 NVIDIA 显卡。\n\n## 问题说明\n\n系统升级到 v1.2.0701 及后续版本后，部分型号的 NVIDIA 显卡会出现无法识别的问题。遇到该情况，请先在硬件加速页面将 NVIDIA 驱动切换为 Open Driver，再安装或升级 NVIDIA CUDA Runtime，并根据自己的操作情况按以下方式处理。\n\n## 一、尚未升级 NVIDIA CUDA Runtime\n\n步骤 1：进入系统的硬件加速页面，在 NVIDIA 驱动设置中选择 Open Driver，确认并完成切换。\n\n![](https://club.fnnas.com/data/attachment/forum/202609/29/112435a4q6e0q496zlx4k4.png)\n\n步骤 2：打开应用中心，安装或升级 NVIDIA CUDA Runtime。\n\n![](https://club.fnnas.com/data/attachment/forum/202609/29/112435u1pjiga2tfed6n9t.jpg)\n\n步骤 3：完成后即可正常使用；如果相关功能仍有异常，请重启设备后再次尝试。\n\n## 二、已经先升级了 NVIDIA CUDA Runtime\n\n如果升级 NVIDIA CUDA Runtime 前没有先切换到 Open Driver，请按以下顺序补充操作：\n\n1. 进入硬件加速页面，将 NVIDIA 驱动切换为 Open Driver。\n2. 重新安装 NVIDIA CUDA Runtime。\n3. 如果仍无法正常使用，请重启设备后再次尝试。\n\n## 三、命令行临时处理方式\n\n针对“未切换 Open Driver 就先升级 NVIDIA CUDA Runtime”的情况，也可以通过终端执行以下命令，先跳过重新安装应用的步骤：\n\n```bash\nsudo /var/apps/Nvidia-Driver-580/target/nvidia-runtime-switch open\n```\n\n命令执行完成后请再次验证相关功能；如果仍有异常，请重启设备后再试。",
+    "chunks": [
+      {
+        "text": "## 适用范围\n\n系统升级到 v1.2.0701 及后续版本后，使用 GTX16、RTX20/30/40/50 系列，以及部分专业卡和数据中心卡的 NVIDIA 显卡。\n\n## 问题说明\n\n系统升级到 v1.2.0701 及后续版本后，部分型号的 NVIDIA 显卡会出现无法识别的问题。遇到该情况，请先在硬件加速页面将 NVIDIA 驱动切换为 Open Driver，再安装或升级 NVIDIA CUDA Runtime，并根据自己的操作情况按以下方式处理。\n\n## 一、尚未升级 NVIDIA CUDA Runtime\n\n步骤 1：进入系统的硬件加速页面，在 NVIDIA 驱动设置中选择 Open Driver，确认并完成切换。\n\n![](https://club.fnnas.com/data/attachment/forum/202609/29/112435a4q6e0q496zlx4k4.png)\n\n步骤 2：打开应用中心，安装或升级 NVIDIA CUDA Runtime。\n\n![](https://club.fnnas.com/data/attachment/forum/202609/29/112435u1pjiga2tfed6n9t.jpg)\n\n步骤 3：完成后即可正常使用；如果相关功能仍有异常，请重启设备后再次尝试。\n\n## 二、已经先升级了 NVIDIA CUDA R"
+      },
+      {
+        "text": "2tfed6n9t.jpg)\n\n步骤 3：完成后即可正常使用；如果相关功能仍有异常，请重启设备后再次尝试。\n\n## 二、已经先升级了 NVIDIA CUDA Runtime\n\n如果升级 NVIDIA CUDA Runtime 前没有先切换到 Open Driver，请按以下顺序补充操作：\n\n1. 进入硬件加速页面，将 NVIDIA 驱动切换为 Open Driver。\n2. 重新安装 NVIDIA CUDA Runtime。\n3. 如果仍无法正常使用，请重启设备后再次尝试。\n\n## 三、命令行临时处理方式\n\n针对“未切换 Open Driver 就先升级 NVIDIA CUDA Runtime”的情况，也可以通过终端执行以下命令，先跳过重新安装应用的步骤：\n\n```bash\nsudo /var/apps/Nvidia-Driver-580/target/nvidia-runtime-switch open\n```\n\n命令执行完成后请再次验证相关功能；如果仍有异常，请重启设备后再试。"
+      }
+    ],
+    "content_version": 2,
+    "source_hash": "f56959652a87f2d581f017fd90709095a9666ce7da99aa63aea1f1b5d5435af9",
+    "created_at": "2026-12-26T14:09:55+08:00",
+    "updated_at": "2026-12-26T14:09:55+08:00"
+  },
+  {
+    "id": "daad863854cb",
+    "url": "https://club.fnnas.com/forum.php?mod=viewthread\u0026tid=33052\u0026extra=page%3D1",
+    "source_type": "url",
+    "category": "问题处理",
+    "title": "飞牛系统更新失败处理合集",
+    "summary": "本文整理飞牛系统常见更新失败的处理方法：先确认原因，优先排查外网连通性、DNS 和路由器；能 ping 外网但无法 ping 更新服务器时检查爱快 DNS 加速；依赖被手动升级需装回正确版本；GRUB 被修改需恢复标准文件并执行 update-grub；必要时备份设置后重装，1.1.18 及更早风险版本建议重装。",
+    "tags": [
+      "飞牛",
+      "系统更新",
+      "更新失败",
+      "GRUB",
+      "DNS"
+    ],
+    "key_points": [
+      "更新失败先确认原因，优先排查外网、DNS、路由器；勿盲目点击“修复”。",
+      "用 ping baidu.com、ping qq.com、ping download.liveupdate.fnnas.com 判断网络和更新服务器连通性。",
+      "DNS 可改 223.5.5.5；爱快路由开启 DNS 加速导致无法 ping 更新服务器时，关闭 DNS 加速后再更新。",
+      "手动升级过系统依赖需装回正确版本，可参考 apt install 命令；apt --fix-broken install 可反复尝试修复依赖。",
+      "修改 GRUB 后需对照标准文件恢复，vi /etc/default/grub，保存后执行 update-grub，再回 Web/APP 更新；保留现场不要重启。",
+      "1.1.18 及更早版本更新失败建议直接重装；重装前备份系统设置，重装一般不影响存储盘数据。"
+    ],
+    "cards": [
+      {
+        "id": "5a601549",
+        "question": "飞牛系统更新失败第一步该做什么？",
+        "answer": "先确认更新失败的具体原因，不要盲目尝试。优先排查 NAS 外网连通性、DNS 解析及路由器设置；仅在确认是更新问题时才考虑使用“修复”功能。"
+      },
+      {
+        "id": "4838d406",
+        "question": "如何进入 root 环境执行修复命令？",
+        "answer": "连接显示器进入系统后台，在 login 输入管理员账号回车，在 Password 输入密码登录；登录后执行 sudo -i 切换到 root。"
+      },
+      {
+        "id": "fc8e9c19",
+        "question": "如何测试 NAS 能否访问外网和飞牛更新服务器？",
+        "answer": "在系统后台或 SSH 中执行 ping baidu.com、ping qq.com、ping download.liveupdate.fnnas.com。前两个用于确认外网连通，第三个是 fnOS 更新服务器；无法 ping 代表网络有问题。"
+      },
+      {
+        "id": "fea71341",
+        "question": "能 ping 外网但无法 ping 更新服务器怎么办？",
+        "answer": "如果使用爱快路由并开启 DNS 加速，先在爱快 DNS 设置中关闭 DNS 加速服务再更新。也可尝试修改 NAS 的 DNS 或重启路由器。"
+      },
+      {
+        "id": "9b2dc9e3",
+        "question": "依赖更新失败怎么处理？",
+        "answer": "手动更新过的依赖需要自行安装回正确版本；可参考文中的 apt install 命令。用户反馈也可在 SSH 中运行 apt --fix-broken install 修复包依赖，然后回管理页再次更新，反复尝试。"
+      },
+      {
+        "id": "bc361669",
+        "question": "修改 GRUB 导致内核无法更新怎么办？",
+        "answer": "进入 root 后执行 vi /etc/default/grub，对照标准 GRUB 文件恢复内容，保存退出后执行 update-grub，再回 Web/APP 更新。若仍失败，保留现场不要重启 NAS，并联系官方远程处理。"
+      },
+      {
+        "id": "4596ea10",
+        "question": "重装系统会影响存储盘数据吗？",
+        "answer": "飞牛系统与存储数据独立，重装一般不会影响存储盘数据；但应提前备份系统设置数据。有用户案例提示重装前要确认缓存盘和内置盘关系，避免出现不认盘。"
+      },
+      {
+        "id": "44039064",
+        "question": "1.1.18 及更早版本更新失败怎么办？",
+        "answer": "1.1.18 及更早版本属于风险版本；如无法正常更新，为保证安全性请直接重装系统。"
+      }
+    ],
+    "text": "## 适用范围与注意事项\n- 纯净系统更新通常可正常完成；对设备底层环境、GRUB、系统依赖（如手动执行 apt upgrade）的个人修改会导致更新失败，并非系统 bug。\n- 飞牛系统与存储数据独立；系统无复杂设置、无大量软件或影视相册刮削识别时，可通过重装系统解决。\n- 仅在遇到更新问题时才可使用“修复”功能；无技术人员指导，请勿点击“修复”。\n- 1.1.18 及更早版本属于风险版本；如无法正常更新，为保证安全性请直接重装系统。\n- 请先确认更新失败的具体原因，再执行对应操作；切勿在原因不明时盲目尝试。文中未涵盖的情况，请到 BUG 反馈版块反馈官方人员处理。\n\n## 进入 root 环境\n连接显示器进入系统后台，在 login 输入管理员账号回车，在 Password 输入密码，登录成功后显示如下：\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630ozu2sttll11db9nt.png)\n输入命令切换到 root：\n```bash\nsudo -i\n```\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630n9z7afif9yiuiu59.png)\n\n## 检查更新失败/更新脚本失败/下载错误/正在获取更新\n问题解析：更新流程已减少对依赖项的调用；目前绝大多数更新问题与网络环境有关，优先排查 NAS 外网连通性、DNS 解析及路由器设置。\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630h8w5828wcg85ecq2.png)\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630kpjlprvelrrpmk2v.jpg)\n解决办法：确认 NAS 是否连通外部网络，尝试修改 NAS 的 DNS，或重启路由器后再更新。\n测试 NAS 是否连通外部网络：进入系统后台/SSH 登录后输入：\n```bash\nping baidu.com\nping qq.com\nping download.liveupdate.fnnas.com\n```\n前两个可确认是否连通外部网络，第三个为 fnOS 更新服务器；如果无法 ping 代表网络有问题。\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630des4o7onaoendtfa.png)\n可正常访问外部网络时显示如上。若设备无法正常 ping 通外部网络，请先检查设备网络；部分特殊网络环境（如校园网）有概率影响更新。\n\n修改 NAS 的 DNS：系统设置 -\u003e 网络设置 -\u003e 选择已连接旁边的三个点 -\u003e 编辑 -\u003e 手动设置 -\u003e 修改 DNS -\u003e 确认。\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630cgdb3u49blcg3u89.png)\n默认建议修改为阿里云 DNS：223.5.5.5；部分运营商可能需要其他特殊 DNS 才能解析。\nDNS 参考：\n1. 中国互联网络信息中心公共 DNS（CNNIC'S DNS）：首选 1.2.4.8；备用 210.2.4.8\n2. 百度公共 DNS：180.76.76.76\n3. 阿里公共 DNS：首选 223.5.5.5；备用 223.6.6.6\n4. 腾讯公共 DNS：119.29.29.29\n5. 114 公共 DNS：首选 114.114.114.114；备用 114.114.115.115\n\n近两个版本有用户反馈可正常 ping 通外部网络，却无法 ping 通飞牛更新服务器；排查发现是使用爱快路由并开启 DNS 加速功能导致。遇到该问题可在爱快 DNS 设置中关闭 DNS 加速服务后再更新。\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630f4s9qstjt4ss0f00.png)\n\n## 常见依赖更新失败\n问题解析：部分用户提前升级了相关文件，导致官方 OTA 过程无法正常升级，提示安装失败。\n解决办法：系统更新已尽量减少依赖安装流程；除非手动进行过更新，手动更新过的依赖需要自行将依赖安装回正确版本。\n有用户反馈可参考以下命令（原文命令，执行前请核对）：\n```bash\napt install libgnutls30=3.7.9-2+deb12u4 libxentoollog1=4.17.5+23-ga4e5191dc0-1+deb12u1 libsmbios-dev=2.4.3-1 libgnutls-dane0=3.7.9-2+deb12u4 libxentoolcore1=4.17.5+23-ga4e5191dc0-1+deb12u1 libhd21=21.82-1 qemu-system-common=1:7.2+dfsg-7+deb12u13 qemu-system-x86=1:7.2+dfsg-7+deb12u13 librte-kvargs23=22.11.8-1~deb12u1 hwinfo=21.82-1 gnutls-bin=3.7.9-2+deb12u4 swtpm-tools=0.7.1-1.3\n```\n有用户逐条执行以下 apt install 后从 0.8.47 升级到 0.9.21；原文记录含拼写差异（如 librte-securitv23 应为 librte-security23），执行前核对：\n```bash\napt install libgnutls30=3.7.9-2+deb12u4\napt install libxentoolcore1\napt install libhd21=21.82-1\napt install qemu-system-common\napt install uuuid-runtime\napt install uuid-runtime\napt install libfdisk1\napt install libcephfs2\napt install libgtk-3-common\napt install qemu-system-x86\napt install libxengnttab1\napt install librte-kvargs23\napt install libgtk-3-0\napt install util-linux\napt install qemu-utils\napt install fdisk\napt install qemu-block-extra\napt install libxenforeignmemory1\napt install libxencall1\napt install libxenhypfs1\napt install gstreamer1.0-plugins-good\napt install hwinfo\napt install gunutls-bin\napt install gnutls-bin\napt install qemu-system-gui\napt install libxenevtchn1\napt install swtpm-tools\napt install libxenstore4\napt install libgtk-3-bin\napt install librte-eal23\napt install util-linux-loocales\napt install util-linux-locales\napt install librte-bus-vdev23\napt install librte-meter23\napt install librte-pci23\napt install librte-bus-vmbus23\napt install libxendevicemodel1\napt install librte-ring23\napt install librte-bus-auxiliary23\napt install librte-bus-pci23\napt install librte-dmadev23\napt install libxenmisc4.17\napt install librte-mempool23\napt install librte-rcu23\napt install librte-mempool-ring23\napt install librte-mbuf23\napt install librte-cryptodev23\napt install librte-sched23\napt install librte-net23\napt install librte-hash23\napt install librte-security23\napt install librte-ethdev23\napt install librte-common-mlx5-23\napt install librte-net-e1000-23\napt install librte-net-fm10k23\napt install librte-net-virtio23\napt install librte-ip-frag23\napt install librte-net-thunderx23\napt install librte-net-netvsc23\napt install librte-net-i40e23\napt install librte-net-mlx5-23\napt install librte-net-pcap23\napt install librte-net-vmxnet3-23\napt install librte-net-af-packet23\napt install librte-net-ixgbe23\napt install librte-vhost23\napt install librte-net-bond23\napt install librte-gso23\napt install librte-net-mlx4-23\napt install librte-net-vdev-netvsc23\napt install librte-net-vhost23\napt install librte-net-tap23\n```\n用户反馈：碰到包安装错误，SSH 进入系统运行 `apt --fix-broken install` 修复包依赖问题，然后回 FN 管理页再次更新，反复尝试可解决；有用户经过多次后升级成功。\n\n## 内核更新/GRUB 问题\n问题解析：手动修改了 grub 文件，部分内容错误，导致内核无法正常更新。\n解决办法：参考下方标准 grub 文件恢复：\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630e78dbbwozy40ab4a.jpg)\n根据进入 root 的方法进入 root 账号，输入命令后对照标准文件修改：\n```bash\nvi /etc/default/grub\n```\n输入字母 i 进入编辑模式，编辑结束后按 Esc 键退出编辑，输入 `:wq` 回车保存。\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630csjxspcuepgzxf8s.png)\n该截图仅用于演示，修改请参考上方标准文件。\n保存退出后执行命令更新文件，再回到 Web 端/APP 端进行更新：\n```bash\nupdate-grub\n```\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630f7m9e7m6696969vi.png)\n如果命令执行过程有问题、修改文件后没有更新成功，请直接私信官方人员提供联系方式让技术同学协助远程处理；保留现场，不要重启 NAS。\n如果不想执行命令或者依赖出现大量破坏无法修复，可以备份系统设置数据后重装系统；重装不会影响存储盘的数据。\n\n## 用户反馈与警示\n- 有用户修改 fstab，把用户空间目录（/vol1/1000/xx）挂载到非用户空间路径，导致升级失败并进入救援模式，救援模式报错挂载失败，最终只能重装；重装后出现不认盘，原因是重装破坏了原来的缓存盘和内置盘关系，后通过 lsblk 等命令分析并盲挂 btrfs 文件系统找回数据。建议不要随意修改 fstab 和非用户空间路径，重装前备份系统设置并确认磁盘关系。\n- 有用户反馈执行 `apt update` 后重启 NAS，应用中心恢复正常；但该操作来自用户经验。\n- 用户提到修复脚本命令 `curl http://static2.fnnas.com/aptfix/fixapt.sh | bash`；另有用户执行 `curl https://download.liveupdate.fnnas.com/x86_64/sh/fixlib.sh | bash` 返回 403。上述为回帖信息，非官方教程步骤，执行前谨慎确认。\n- 更新失败可能导致应用中心无法加载、相册等无法打开；有用户通过修复包依赖和反复更新解决。",
+    "chunks": [
+      {
+        "text": "## 适用范围与注意事项\n- 纯净系统更新通常可正常完成；对设备底层环境、GRUB、系统依赖（如手动执行 apt upgrade）的个人修改会导致更新失败，并非系统 bug。\n- 飞牛系统与存储数据独立；系统无复杂设置、无大量软件或影视相册刮削识别时，可通过重装系统解决。\n- 仅在遇到更新问题时才可使用“修复”功能；无技术人员指导，请勿点击“修复”。\n- 1.1.18 及更早版本属于风险版本；如无法正常更新，为保证安全性请直接重装系统。\n- 请先确认更新失败的具体原因，再执行对应操作；切勿在原因不明时盲目尝试。文中未涵盖的情况，请到 BUG 反馈版块反馈官方人员处理。\n\n## 进入 root 环境\n连接显示器进入系统后台，在 login 输入管理员账号回车，在 Password 输入密码，登录成功后显示如下：\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630ozu2sttll11db9nt.png)\n输入命令切换到 root：\n```bash\nsudo -i\n```\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630n9z7afif9yiuiu59.png)\n\n## 检查更新失败/更新脚本失败/下载错误/正在获取更新\n问题"
+      },
+      {
+        "text": "ent/forum/202607/14/185630n9z7afif9yiuiu59.png)\n\n## 检查更新失败/更新脚本失败/下载错误/正在获取更新\n问题解析：更新流程已减少对依赖项的调用；目前绝大多数更新问题与网络环境有关，优先排查 NAS 外网连通性、DNS 解析及路由器设置。\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630h8w5828wcg85ecq2.png)\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630kpjlprvelrrpmk2v.jpg)\n解决办法：确认 NAS 是否连通外部网络，尝试修改 NAS 的 DNS，或重启路由器后再更新。\n测试 NAS 是否连通外部网络：进入系统后台/SSH 登录后输入：\n```bash\nping baidu.com\nping qq.com\nping download.liveupdate.fnnas.com\n```\n前两个可确认是否连通外部网络，第三个为 fnOS 更新服务器；如果无法 ping 代表网络有问题。\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630des4o7onao"
+      },
+      {
+        "text": "有问题。\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630des4o7onaoendtfa.png)\n可正常访问外部网络时显示如上。若设备无法正常 ping 通外部网络，请先检查设备网络；部分特殊网络环境（如校园网）有概率影响更新。\n\n修改 NAS 的 DNS：系统设置 -\u003e 网络设置 -\u003e 选择已连接旁边的三个点 -\u003e 编辑 -\u003e 手动设置 -\u003e 修改 DNS -\u003e 确认。\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630cgdb3u49blcg3u89.png)\n默认建议修改为阿里云 DNS：223.5.5.5；部分运营商可能需要其他特殊 DNS 才能解析。\nDNS 参考：\n1. 中国互联网络信息中心公共 DNS（CNNIC'S DNS）：首选 1.2.4.8；备用 210.2.4.8\n2. 百度公共 DNS：180.76.76.76\n3. 阿里公共 DNS：首选 223.5.5.5；备用 223.6.6.6\n4. 腾讯公共 DNS：119.29.29.29\n5. 114 公共 DNS：首选 114.114.114.114；备用 114.114.115.115\n\n近两个版本有用户反馈可正常 ping 通外部网络，却无"
+      },
+      {
+        "text": "5. 114 公共 DNS：首选 114.114.114.114；备用 114.114.115.115\n\n近两个版本有用户反馈可正常 ping 通外部网络，却无法 ping 通飞牛更新服务器；排查发现是使用爱快路由并开启 DNS 加速功能导致。遇到该问题可在爱快 DNS 设置中关闭 DNS 加速服务后再更新。\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630f4s9qstjt4ss0f00.png)\n\n## 常见依赖更新失败\n问题解析：部分用户提前升级了相关文件，导致官方 OTA 过程无法正常升级，提示安装失败。\n解决办法：系统更新已尽量减少依赖安装流程；除非手动进行过更新，手动更新过的依赖需要自行将依赖安装回正确版本。\n有用户反馈可参考以下命令（原文命令，执行前请核对）：\n```bash\napt install libgnutls30=3.7.9-2+deb12u4 libxentoollog1=4.17.5+23-ga4e5191dc0-1+deb12u1 libsmbios-dev=2.4.3-1 libgnutls-dane0=3.7.9-2+deb12u4 libxentoolcore1=4.17.5+23-ga4e5191dc0-1+deb12u1 libhd21=21.82-1 qemu"
+      },
+      {
+        "text": "9-2+deb12u4 libxentoolcore1=4.17.5+23-ga4e5191dc0-1+deb12u1 libhd21=21.82-1 qemu-system-common=1:7.2+dfsg-7+deb12u13 qemu-system-x86=1:7.2+dfsg-7+deb12u13 librte-kvargs23=22.11.8-1~deb12u1 hwinfo=21.82-1 gnutls-bin=3.7.9-2+deb12u4 swtpm-tools=0.7.1-1.3\n```\n有用户逐条执行以下 apt install 后从 0.8.47 升级到 0.9.21；原文记录含拼写差异（如 librte-securitv23 应为 librte-security23），执行前核对：\n```bash\napt install libgnutls30=3.7.9-2+deb12u4\napt install libxentoolcore1\napt install libhd21=21.82-1\napt install qemu-system-common\napt install uuuid-runtime\napt install uuid-runtime\napt install libfdisk1\napt install libcephfs2\napt instal"
+      },
+      {
+        "text": "apt install uuid-runtime\napt install libfdisk1\napt install libcephfs2\napt install libgtk-3-common\napt install qemu-system-x86\napt install libxengnttab1\napt install librte-kvargs23\napt install libgtk-3-0\napt install util-linux\napt install qemu-utils\napt install fdisk\napt install qemu-block-extra\napt install libxenforeignmemory1\napt install libxencall1\napt install libxenhypfs1\napt install gstreamer1.0-plugins-good\napt install hwinfo\napt install gunutls-bin\napt install gnutls-bin\napt install qemu-system-gui\napt install libxenevtchn1\napt install swtpm-tools\napt install libxenstore4\napt install lib"
+      },
+      {
+        "text": "l libxenevtchn1\napt install swtpm-tools\napt install libxenstore4\napt install libgtk-3-bin\napt install librte-eal23\napt install util-linux-loocales\napt install util-linux-locales\napt install librte-bus-vdev23\napt install librte-meter23\napt install librte-pci23\napt install librte-bus-vmbus23\napt install libxendevicemodel1\napt install librte-ring23\napt install librte-bus-auxiliary23\napt install librte-bus-pci23\napt install librte-dmadev23\napt install libxenmisc4.17\napt install librte-mempool23\napt install librte-rcu23\napt install librte-mempool-ring23\napt install librte-mbuf23\napt install librte-"
+      },
+      {
+        "text": "apt install librte-mempool-ring23\napt install librte-mbuf23\napt install librte-cryptodev23\napt install librte-sched23\napt install librte-net23\napt install librte-hash23\napt install librte-security23\napt install librte-ethdev23\napt install librte-common-mlx5-23\napt install librte-net-e1000-23\napt install librte-net-fm10k23\napt install librte-net-virtio23\napt install librte-ip-frag23\napt install librte-net-thunderx23\napt install librte-net-netvsc23\napt install librte-net-i40e23\napt install librte-net-mlx5-23\napt install librte-net-pcap23\napt install librte-net-vmxnet3-23\napt install librte-net-"
+      },
+      {
+        "text": "tall librte-net-pcap23\napt install librte-net-vmxnet3-23\napt install librte-net-af-packet23\napt install librte-net-ixgbe23\napt install librte-vhost23\napt install librte-net-bond23\napt install librte-gso23\napt install librte-net-mlx4-23\napt install librte-net-vdev-netvsc23\napt install librte-net-vhost23\napt install librte-net-tap23\n```\n用户反馈：碰到包安装错误，SSH 进入系统运行 `apt --fix-broken install` 修复包依赖问题，然后回 FN 管理页再次更新，反复尝试可解决；有用户经过多次后升级成功。\n\n## 内核更新/GRUB 问题\n问题解析：手动修改了 grub 文件，部分内容错误，导致内核无法正常更新。\n解决办法：参考下方标准 grub 文件恢复：\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630e78dbbwozy40ab4a.jpg)\n根据"
+      },
+      {
+        "text": "://club.fnnas.com/data/attachment/forum/202607/14/185630e78dbbwozy40ab4a.jpg)\n根据进入 root 的方法进入 root 账号，输入命令后对照标准文件修改：\n```bash\nvi /etc/default/grub\n```\n输入字母 i 进入编辑模式，编辑结束后按 Esc 键退出编辑，输入 `:wq` 回车保存。\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630csjxspcuepgzxf8s.png)\n该截图仅用于演示，修改请参考上方标准文件。\n保存退出后执行命令更新文件，再回到 Web 端/APP 端进行更新：\n```bash\nupdate-grub\n```\n![](https://club.fnnas.com/data/attachment/forum/202607/14/185630f7m9e7m6696969vi.png)\n如果命令执行过程有问题、修改文件后没有更新成功，请直接私信官方人员提供联系方式让技术同学协助远程处理；保留现场，不要重启 NAS。\n如果不想执行命令或者依赖出现大量破坏无法修复，可以备份系统设置数据后重装系统；重装不会影响存储盘的数据。\n\n## 用户反馈与警示\n- 有用户修改 fstab，把用户空"
+      },
+      {
+        "text": "想执行命令或者依赖出现大量破坏无法修复，可以备份系统设置数据后重装系统；重装不会影响存储盘的数据。\n\n## 用户反馈与警示\n- 有用户修改 fstab，把用户空间目录（/vol1/1000/xx）挂载到非用户空间路径，导致升级失败并进入救援模式，救援模式报错挂载失败，最终只能重装；重装后出现不认盘，原因是重装破坏了原来的缓存盘和内置盘关系，后通过 lsblk 等命令分析并盲挂 btrfs 文件系统找回数据。建议不要随意修改 fstab 和非用户空间路径，重装前备份系统设置并确认磁盘关系。\n- 有用户反馈执行 `apt update` 后重启 NAS，应用中心恢复正常；但该操作来自用户经验。\n- 用户提到修复脚本命令 `curl http://static2.fnnas.com/aptfix/fixapt.sh | bash`；另有用户执行 `curl https://download.liveupdate.fnnas.com/x86_64/sh/fixlib.sh | bash` 返回 403。上述为回帖信息，非官方教程步骤，执行前谨慎确认。\n- 更新失败可能导致应用中心无法加载、相册等无法打开；有用户通过修复包依赖和反复更新解决。"
+      }
+    ],
+    "content_version": 2,
+    "source_hash": "0b68888c7f9f820d6cb11f76be7e7f82bce40cbe6d55bee5c23e87c27b493559",
+    "created_at": "2026-12-26T14:11:31+08:00",
+    "updated_at": "2026-12-26T14:11:31+08:00"
   }
 ]
